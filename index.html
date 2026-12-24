@@ -14,7 +14,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0c'/%3E%3Cpath d='M16 3C17 10.6 21.4 15 29 16C21.4 17 17 21.4 16 29C15 21.4 10.6 17 3 16C10.6 15 15 10.6 16 3Z' fill='%238fe6ff'/%3E%3Ccircle cx='25' cy='7' r='2' fill='%23ffd27a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/i18n.css?v=85a07c9ae7">
   <script defer src="https://telegram.org/js/telegram-web-app.js?65"></script>
-  <script defer src="./assets/i18n.js?v=fb891755c8"></script>
+  <script defer src="./assets/i18n.js?v=5211063c62"></script>
   <script defer src="./assets/snow.js?v=4c74c84e7a"></script>
   <script>
     // Apply stored theme/animations before first paint to avoid a flash.
@@ -38,7 +38,7 @@
     html[data-theme="black"] {
       --bg: #0a0a0c; --bg-2: #0d0d10;
       --panel: #131316; --panel-2: #17171b;
-      --ink: #f4f5f7; --muted: #9a9aa2; --faint: #6a6a72;
+      --ink: #f4f5f7; --muted: #9a9aa2; --faint: #8a8a93;
       --line: rgba(255, 255, 255, 0.09); --line-2: rgba(255, 255, 255, 0.16);
       --glass: rgba(19, 19, 22, 0.74);
       --shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
@@ -79,7 +79,7 @@
     html[data-theme="white"] {
       --bg: #eef0f4; --bg-2: #e7eaef;
       --panel: #ffffff; --panel-2: #fbfcfe;
-      --ink: #14171c; --muted: #5b6470; --faint: #8a93a0;
+      --ink: #14171c; --muted: #5b6470; --faint: #5f6774;
       --line: rgba(18, 24, 34, 0.09); --line-2: rgba(18, 24, 34, 0.18);
       --glass: rgba(255, 255, 255, 0.82);
       --shadow: 0 18px 44px rgba(20, 30, 50, 0.14);
@@ -99,7 +99,7 @@
     html[data-theme="beige"] {
       --bg: #eae0cd; --bg-2: #e2d6bf;
       --panel: #f9f3e7; --panel-2: #fbf6ec;
-      --ink: #2a2318; --muted: #776a52; --faint: #a39880;
+      --ink: #2a2318; --muted: #776a52; --faint: #6a6148;
       --line: rgba(70, 52, 24, 0.13); --line-2: rgba(70, 52, 24, 0.24);
       --glass: rgba(249, 243, 231, 0.85);
       --shadow: 0 18px 44px rgba(60, 45, 20, 0.16);
@@ -301,38 +301,47 @@
       transform: translateY(-3px);
       border-color: var(--line-2);
     }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow: 0 18px 46px color-mix(in srgb, var(--accent) 16%, transparent);
+      opacity: 0;
+      transition: opacity .22s ease;
+    }
+    .card:hover::after, .card:focus-visible::after { opacity: 1; }
     .card:active { transform: scale(.988); }
     .card:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
 
     .card-art {
       position: relative;
-      height: 148px;
-      display: grid;
-      place-items: center;
+      height: 112px;
       border-radius: 16px;
       border: 1px solid var(--art-line);
-      background:
-        radial-gradient(circle at 50% 46%, var(--hero-glow), transparent 64%),
-        var(--art);
+      background: var(--art);
       overflow: hidden;
     }
-    .card-art::before,
-    .card-art::after {
+    .art-shot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .3s ease;
+    }
+    .card-art::before {
       content: "";
       position: absolute;
-      border-radius: 50%;
-      border: 1px solid var(--art-line);
-      pointer-events: none;
-    }
-    .card-art::before { width: 190px; height: 190px; }
-    .card-art::after { width: 262px; height: 262px; }
-    .card-art svg {
-      position: relative;
+      inset: 0;
       z-index: 1;
-      width: 100px;
-      height: 100px;
-      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.28));
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, .34), rgba(0, 0, 0, 0) 36%),
+        linear-gradient(0deg, var(--panel) 0%, rgba(0, 0, 0, 0) 42%);
     }
+    .card:hover .art-shot, .card:focus-visible .art-shot { transform: scale(1.045); }
     .num, .kind {
       position: absolute;
       top: 11px;
@@ -472,7 +481,7 @@
       border-radius: 24px 24px 0 0;
       background: var(--panel-2);
       box-shadow: var(--shadow);
-      animation: sheet-up .28s ease both;
+      animation: sheet-up .34s cubic-bezier(.2, .9, .28, 1.06) both;
     }
     .sheet-close {
       position: absolute;
@@ -617,6 +626,67 @@
     html[data-theme="white"] .lang-option.is-active,
     html[data-theme="beige"] .lang-option.is-active { color: var(--lang-accent); }
 
+    .card.soon {
+      border-style: dashed;
+      border-color: var(--line-2);
+      background: transparent;
+      box-shadow: none;
+      animation-delay: .15s;
+    }
+    .card.soon:hover, .card.soon:focus-visible { transform: none; border-color: var(--line-2); }
+    .card.soon::after { display: none; }
+    .card.soon .card-art {
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 50%, var(--hero-glow), transparent 70%);
+      color: var(--faint);
+    }
+    .card.soon .card-art svg { width: 34px; height: 34px; }
+
+    #sline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0;
+      z-index: 80;
+      pointer-events: none;
+      border-radius: 0 2px 2px 0;
+      background: linear-gradient(90deg, var(--ice), var(--gold));
+    }
+    html[data-anim="off"] #sline { display: none; }
+
+    .foot-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .foot-links a {
+      padding: 5px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11.5px;
+      text-decoration: none;
+      transition: border-color .18s ease, color .18s ease;
+    }
+    .foot-links a:hover { border-color: var(--line-2); color: var(--ink); }
+
+    html { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-thumb {
+      background: var(--line-2);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-track { background: transparent; }
+
+    .sheet-handle {
+      display: block;
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--line-2);
+      margin: 2px auto 12px;
+    }
+
     @keyframes rise {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: none; }
@@ -661,6 +731,7 @@
   </style>
 </head>
 <body>
+  <div id="sline" aria-hidden="true"></div>
   <div class="stars" aria-hidden="true"></div>
 
   <main class="wrap">
@@ -694,25 +765,7 @@
         <div class="card-art" aria-hidden="true">
           <span class="num" data-i18n="hub.portal.num">01 / Portal Cube</span>
           <span class="kind" data-i18n="hub.portal.kind">WebGL · 3D</span>
-          <svg viewBox="0 0 78 78" fill="none">
-            <defs>
-              <linearGradient id="pc1" x1="8" y1="18" x2="52" y2="60" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#8fe6ff" stop-opacity=".9"/>
-                <stop offset="1" stop-color="#4b6cff" stop-opacity=".35"/>
-              </linearGradient>
-              <linearGradient id="pc2" x1="30" y1="10" x2="70" y2="52" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#b9fbff" stop-opacity=".75"/>
-                <stop offset="1" stop-color="#8fe6ff" stop-opacity=".12"/>
-              </linearGradient>
-            </defs>
-            <path d="M39 8 68 23v31L39 69 10 54V23L39 8Z" stroke="#8fe6ff" stroke-opacity=".55" stroke-width="1.6"/>
-            <path d="M39 8 68 23 39 39 10 23 39 8Z" fill="url(#pc2)" stroke="#c9f3ff" stroke-opacity=".75" stroke-width="1.2"/>
-            <path d="M10 23v31l29 16V39L10 23Z" fill="url(#pc1)" stroke="#8fe6ff" stroke-opacity=".7" stroke-width="1.2"/>
-            <path d="M68 23v31L39 70V39l29-16Z" fill="#0a1a2e" stroke="#8fe6ff" stroke-opacity=".6" stroke-width="1.2"/>
-            <circle cx="24" cy="38" r="3.2" fill="#fff" fill-opacity=".85"/>
-            <circle cx="53" cy="49" r="2" fill="#ffd27a"/>
-            <circle cx="20" cy="49" r="1.4" fill="#8fe6ff"/>
-          </svg>
+          <img class="art-shot" src="./assets/card-portal.jpg" alt="" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h2 data-i18n="hub.portal.title">Portal Cube</h2>
@@ -733,24 +786,7 @@
         <div class="card-art" aria-hidden="true">
           <span class="num" data-i18n="hub.fireworks.num">02 / Fireworks</span>
           <span class="kind" data-i18n="hub.fireworks.kind">Sound · Canvas</span>
-          <svg viewBox="0 0 78 78" fill="none">
-            <g stroke-linecap="round">
-              <g stroke="#ffd27a" stroke-width="2.3">
-                <path d="M39 39V14M39 39l16-16M39 39l18-5M39 39l5 18M39 39l-5-18M39 39 23 23M39 39l-18 5"/>
-              </g>
-              <g stroke="#fff3c4" stroke-width="1.6" stroke-opacity=".9">
-                <path d="M39 39 55 57M39 39 23 55M39 39l-16 0M39 39l16 0"/>
-              </g>
-              <g fill="#8fe6ff">
-                <circle cx="39" cy="10" r="1.8"/><circle cx="61" cy="19" r="1.6"/><circle cx="66" cy="41" r="1.5"/>
-                <circle cx="21" cy="17" r="1.5"/><circle cx="12" cy="41" r="1.6"/><circle cx="56" cy="61" r="1.5"/>
-              </g>
-              <g fill="#ffd27a">
-                <circle cx="39" cy="39" r="4.2"/><circle cx="48" cy="53" r="1.4"/><circle cx="29" cy="54" r="1.3"/>
-              </g>
-            </g>
-            <path d="M8 70h62" stroke="#8fe6ff" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
+          <img class="art-shot" src="./assets/card-fireworks.jpg" alt="" loading="lazy" decoding="async">
         </div>
         <div class="card-body">
           <h2 data-i18n="hub.fireworks.title">Winter Fireworks</h2>
@@ -766,8 +802,25 @@
           </span>
         </div>
       </a>
+
+      <div class="card soon">
+        <div class="card-art soon-art" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 10v28M10 24h28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h2 data-i18n="hub.soon.title">Coming soon</h2>
+          <p data-i18n="hub.soon.sub">A new project is already in the works</p>
+        </div>
+      </div>
     </section>
 
+    <div class="foot-links">
+      <a href="https://github.com/fdorichev" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://t.me/fdorichev" target="_blank" rel="noopener">@fdorichev</a>
+      <a href="https://t.me/+lumGzOJSuYRhZDdi" target="_blank" rel="noopener">просто Федос</a>
+    </div>
     <footer data-i18n="hub.footer">Works inside Telegram Mini Apps and in regular browsers · no external fonts or assets</footer>
   </main>
 
@@ -794,6 +847,7 @@
     <div class="sheet-backdrop" data-sheet-close></div>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
       <button class="sheet-close" type="button" data-sheet-close aria-label="Close" data-i18n-attr="aria-label:hub.close">×</button>
+      <span class="sheet-handle" aria-hidden="true"></span>
       <h2 id="settings-title" data-i18n="hub.settings.title">Settings</h2>
 
       <div class="set-row col">
@@ -858,6 +912,7 @@
     <div class="sheet-backdrop" data-sheet-close></div>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="about-title">
       <button class="sheet-close" type="button" data-sheet-close aria-label="Close" data-i18n-attr="aria-label:hub.close">×</button>
+      <span class="sheet-handle" aria-hidden="true"></span>
       <h2 id="about-title" data-i18n="hub.about.title">About</h2>
       <p class="about-p" data-i18n="hub.about.p1">This hub gathers my interactive projects as Telegram Mini Apps. Everything launches right inside Telegram — no installs, no extra taps.</p>
       <p class="about-p" data-i18n="hub.about.p2">New projects appear here as cards: tap one to open it. The hub also works in any regular browser.</p>
@@ -1108,6 +1163,19 @@
         document.addEventListener('hub-theme', function () {
           if (window.__hubSnow) window.__hubSnow.refresh();
         });
+
+        /* Полоска прогресса прокрутки */
+        var sline = document.getElementById('sline');
+        if (sline) {
+          var updSline = function () {
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            var p = max > 0 ? window.scrollY / max : 0;
+            sline.style.width = (Math.max(0, Math.min(1, p)) * 100).toFixed(2) + '%';
+          };
+          window.addEventListener('scroll', updSline, { passive: true });
+          window.addEventListener('resize', updSline);
+          updSline();
+        }
 
         initTelegram();
       }
