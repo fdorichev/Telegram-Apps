@@ -87,6 +87,10 @@
   flex-direction: column;
   gap: 2px;
   z-index: 70;
+  max-height: min(372px, calc(100vh - 96px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
 
 .lang-menu[hidden] {
@@ -202,4 +206,31 @@
   .tg-browser-back {
     transition: none;
   }
+}
+
+/* RTL (Arabic): mirror the fixed controls. */
+html[dir="rtl"] .lang-menu {
+  right: auto;
+  left: 0;
+}
+
+html[dir="rtl"] .tg-browser-back {
+  left: auto;
+  right: calc(12px + env(safe-area-inset-right, 0px));
+}
+
+html[dir="rtl"] .tg-browser-back svg {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .tg-browser-back:active {
+  transform: scale(0.96) scaleX(-1);
+}
+
+/* Arabic is cursive: heavy letter-spacing breaks letter joining. */
+html[dir="rtl"] .lang-toggle,
+html[dir="rtl"] .lang-code,
+html[dir="rtl"] .lang-option,
+html[dir="rtl"] .tg-browser-back-label {
+  letter-spacing: 0.02em;
 }

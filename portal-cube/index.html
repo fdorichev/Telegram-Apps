@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#05060a">
 <title data-i18n="cube.docTitle">Portal Cube — Non-Euclidean Gallery</title>
-<link rel="stylesheet" href="../assets/i18n.css?v=274817a290">
-<script defer src="../assets/i18n.js?v=71b9885ae7"></script>
+<link rel="stylesheet" href="../assets/i18n.css?v=fde7974305">
+<script defer src="../assets/i18n.js?v=5afea2f89c"></script>
 <script defer src="../assets/nav.js?v=1a6c173383"></script>
 <style>
   :root {
@@ -186,7 +186,7 @@
     pointer-events: auto;
     position: fixed;
     top: max(62px, calc(max(env(safe-area-inset-top), var(--inset-top, 0px)) + 52px));
-    right: max(18px, max(env(safe-area-inset-right), var(--inset-right, 0px)));
+    inset-inline-end: max(18px, max(env(safe-area-inset-right), var(--inset-right, 0px)));
     width: min(290px, calc(100vw - 36px));
     padding: 16px 17px 15px;
     border: 1px solid rgba(140, 200, 255, 0.2);
@@ -245,6 +245,12 @@
     .hint { font-size: 8px; letter-spacing: 0.22em; }
     .focus-label { font-size: 10px; }
   }
+  /* Arabic (RTL): heavy tracking breaks cursive letter joining. */
+  html[dir="rtl"] .brand h1 { letter-spacing: 0.06em; }
+  html[dir="rtl"] .brand p { letter-spacing: 0.05em; }
+  html[dir="rtl"] .hint { letter-spacing: 0.04em; }
+  html[dir="rtl"] .focus-label { letter-spacing: 0.05em; }
+  html[dir="rtl"] .help-card b { letter-spacing: 0.04em; }
   @media (prefers-reduced-motion: reduce) {
     .brand, .hint, .focus-label, .help-card, #veil { transition: none; }
   }
