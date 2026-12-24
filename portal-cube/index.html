@@ -4,13 +4,24 @@
 <script defer src="https://telegram.org/js/telegram-web-app.js?65"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Portal Cube — Non-Euclidean Gallery</title>
+<meta name="theme-color" content="#05060a">
+<title data-i18n="cube.docTitle">Portal Cube — Non-Euclidean Gallery</title>
+<link rel="stylesheet" href="../assets/i18n.css?v=274817a290">
+<script defer src="../assets/i18n.js?v=71b9885ae7"></script>
+<script defer src="../assets/nav.js?v=1a6c173383"></script>
 <style>
   :root {
     --ink: #d9e6f2;
     --muted: #6f8296;
     --line: rgba(150, 200, 255, 0.18);
     --bg: #05060a;
+    --lang-ink: #d9e6f2;
+    --lang-ink-strong: #f4fbff;
+    --lang-border: rgba(150, 200, 255, 0.18);
+    --lang-bg: rgba(8, 12, 18, 0.55);
+    --lang-bg-open: rgba(14, 22, 32, 0.78);
+    --lang-menu-bg: rgba(6, 10, 16, 0.94);
+    --lang-accent: #8fe6ff;
   }
   * { box-sizing: border-box; }
   html, body {
@@ -78,7 +89,15 @@
     gap: 16px;
   }
 
+  .top-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+
   .brand {
+    min-width: 0;
     opacity: 0;
     transform: translateY(-6px);
     transition: opacity 1.2s ease, transform 1.2s ease;
@@ -195,6 +214,14 @@
     font-size: 11px;
   }
   .help-card span { color: #7f93a7; }
+  .help-card .help-text { color: inherit; }
+
+  html.tg-browser-back-on .ui {
+    padding-top: max(64px, calc(max(env(safe-area-inset-top), var(--inset-top, 0px)) + 52px));
+  }
+  html.tg-browser-back-on .help-card {
+    top: max(108px, calc(max(env(safe-area-inset-top), var(--inset-top, 0px)) + 98px));
+  }
 
   #error {
     position: fixed;
@@ -203,12 +230,13 @@
     display: grid;
     place-items: center;
     padding: 24px;
-    background: #05060a;
-    color: #d9e6f2;
+    background: var(--bg);
+    color: var(--ink);
     font-size: 12px;
     line-height: 1.7;
     text-align: center;
   }
+  #error small { color: var(--muted); word-break: break-word; }
   #error[hidden] { display: none; }
 
   @media (max-width: 520px) {
@@ -229,49 +257,91 @@
 <div class="ui">
   <div class="top">
     <div class="brand">
-      <h1>Portal Cube</h1>
-      <p>Non-Euclidean Gallery</p>
+      <h1 data-i18n="cube.brandTitle">Portal Cube</h1>
+      <p data-i18n="cube.brandSub">Non-Euclidean Gallery</p>
     </div>
-    <button class="help-btn" id="helpBtn" aria-label="About this scene" aria-expanded="false">?</button>
+    <div class="top-tools">
+      <div class="lang-slot" data-lang-switch="pill"></div>
+      <button class="help-btn" id="helpBtn" aria-label="About this scene" aria-expanded="false" data-i18n-attr="aria-label:cube.helpBtnAria">?</button>
+    </div>
   </div>
   <div class="bottom">
     <div class="focus-label" id="focusLabel"></div>
-    <div class="hint" id="hint">Drag to orbit · Tap a portal</div>
+    <div class="hint" id="hint" data-i18n="cube.hint">Drag to orbit · Tap a portal</div>
   </div>
 </div>
 
 <div class="help-card" id="helpCard">
-  <b>Four worlds, one cube</b>
-  Each face is a live window into a world built in real time. Orbit the cube and the worlds shift with true parallax. Tap a portal to step closer; tap it again, tap outside, or press Esc to return. <span>Fully procedural: all scenery is generated in real time.</span>
+  <b data-i18n="cube.help.title">Four worlds, one cube</b>
+  <span class="help-text" data-i18n="cube.help.text">Each face is a live window into a world built in real time. Orbit the cube and the worlds shift with true parallax. Tap a portal to step closer; tap it again, tap outside, or press Esc to return.</span>
+  <span data-i18n="cube.help.note">Fully procedural: all scenery is generated in real time.</span>
 </div>
 
 <div id="veil"></div>
 
 <div id="error" hidden>
   <div>
-    <strong>WebGL is unavailable.</strong><br>
-    Open this page in a browser with hardware acceleration enabled.
+    <strong data-i18n="cube.error.webglTitle">WebGL is unavailable.</strong><br>
+    <span data-i18n="cube.error.webglText">Open this page in a browser with hardware acceleration enabled.</span>
   </div>
 </div>
 
 <script>
   window.__portalBooted = false;
-  window.addEventListener("error", function () {
-    if (window.__portalBooted) return;
+  window.__portalError = null;
+  var __portalFallback = {
+    "error.webglTitle": "WebGL is unavailable.",
+    "error.webglText": "Open this page in a browser with hardware acceleration enabled.",
+    "error.startTitle": "Could not start the scene.",
+    "error.startText": "Check your connection and that WebGL is enabled.",
+    "error.loadTitle": "Could not load the 3D scene.",
+    "error.hint": "Check your connection and that WebGL is enabled.",
+    "error.timeoutTitle": "Still loading…",
+    "error.timeoutText": "If this message stays, WebGL may be unavailable or the device may need more time."
+  };
+  function portalRenderError() {
+    var info = window.__portalError;
     var el = document.getElementById("error");
-    if (!el) return;
+    if (!info || !el) return;
+    if (window.__portalBooted) {
+      el.hidden = true;
+      return;
+    }
+    var t = function (key) {
+      return window.TGI18N ? window.TGI18N.t("cube", key) : (__portalFallback[key] || key);
+    };
     el.hidden = false;
     var box = el.querySelector("div");
-    if (box) box.innerHTML = "<strong>Could not load the 3D scene.</strong><br>Check your connection and that WebGL is enabled.";
+    if (!box) return;
+    box.textContent = "";
+    var strong = document.createElement("strong");
+    strong.textContent = t(info.titleKey);
+    box.appendChild(strong);
+    box.appendChild(document.createElement("br"));
+    box.appendChild(document.createTextNode(t(info.textKey)));
+    if (info.detail) {
+      box.appendChild(document.createElement("br"));
+      var small = document.createElement("small");
+      small.textContent = info.detail;
+      box.appendChild(small);
+    }
+  }
+  window.__portalShowError = function (titleKey, textKey, detail) {
+    window.__portalError = { titleKey: titleKey, textKey: textKey, detail: detail || "" };
+    portalRenderError();
+  };
+  document.addEventListener("tg-i18n-change", function () {
+    if (window.__portalBooted) return;
+    portalRenderError();
+  });
+  window.addEventListener("error", function () {
+    if (window.__portalBooted) return;
+    window.__portalShowError("error.loadTitle", "error.hint");
   }, true);
   setTimeout(function () {
     if (window.__portalBooted) return;
-    var el = document.getElementById("error");
-    if (!el) return;
-    el.hidden = false;
-    var box = el.querySelector("div");
-    if (box) box.innerHTML = "<strong>Still loading…</strong><br>If this message stays, WebGL may be unavailable or the device may need more time.";
+    window.__portalShowError("error.timeoutTitle", "error.timeoutText");
   }, 9000);
 </script>
 
-<script defer src="./gallery.js?v=11"></script></body></html>
+<script defer src="./gallery.js?v=0ddcfa7491"></script></body></html>

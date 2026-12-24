@@ -1,20 +1,25 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#05070f">
-  <meta name="description" content="Зимний салют: интерактивные залпы фейерверка над ночным городом">
-  <title>Зимний салют</title>
+  <meta name="description" content="Winter fireworks: interactive volleys over a night city" data-i18n-attr="content:fireworks.description">
+  <title data-i18n="fireworks.docTitle">Winter Fireworks</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070d1c'/%3E%3Cg stroke='%23ffd27a' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M16 5v7M16 20v7M5 16h7M20 16h7M8.2 8.2l4.9 4.9M18.9 18.9l4.9 4.9M23.8 8.2l-4.9 4.9M13.1 18.9l-4.9 4.9'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%238fe6ff'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css?v=7d76cd50">
+  <link rel="stylesheet" href="../assets/i18n.css?v=274817a290">
+  <link rel="stylesheet" href="./style.css?v=d344510f97">
   <script defer src="https://telegram.org/js/telegram-web-app.js?65"></script>
-  <script defer src="./app.js?v=61cbf4a0"></script>
+  <script defer src="../assets/i18n.js?v=71b9885ae7"></script>
+  <script defer src="../assets/nav.js?v=1a6c173383"></script>
+  <script defer src="./app.js?v=4890702974"></script>
 </head>
 <body>
-  <canvas id="scene" aria-label="Ночной зимний город и салют"></canvas>
+  <canvas id="scene" aria-label="Night winter city and fireworks" data-i18n-attr="aria-label:fireworks.canvasLabel"></canvas>
 
-  <div id="loader" role="status" aria-label="Загрузка зимнего салюта">
+  <div class="lang-slot-fixed" data-lang-switch="icon"></div>
+
+  <div id="loader" role="status" aria-label="Loading winter fireworks" data-i18n-attr="aria-label:fireworks.loaderAria">
     <div class="loader-inner">
       <svg class="loader-mark" viewBox="0 0 120 96" width="120" height="96" aria-hidden="true">
         <g class="loader-spark" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -28,36 +33,36 @@
         </g>
         <path class="loader-city" d="M8 92h104M18 92V78h9v14M29 92V70h12v8h5v14M48 92V82h10v10M60 92V66h4V60h4v6h5v26M75 92V76h13v16M90 92V84h11v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
       </svg>
-      <div class="loader-title">ЗИМНИЙ САЛЮТ</div>
-      <div class="loader-sub">над ночным городом</div>
+      <div class="loader-title" data-i18n="fireworks.loaderTitle">WINTER FIREWORKS</div>
+      <div class="loader-sub" data-i18n="fireworks.loaderSub">over the night city</div>
       <div class="loader-line"></div>
     </div>
   </div>
 
   <div id="hud">
-    <div id="hint" role="status"><span class="hint-dot"></span>Коснись неба — запусти залп</div>
+    <div id="hint" role="status"><span class="hint-dot"></span><span data-i18n="fireworks.hint">Tap the sky to launch a firework</span></div>
 
     <div id="hud-bottom">
       <div class="dock">
-        <div id="shells" class="chips" role="tablist" aria-label="Тип залпа"></div>
+        <div id="shells" class="chips" role="tablist" aria-label="Firework type" data-i18n-attr="aria-label:fireworks.shellsAria"></div>
         <div class="actions">
-          <button id="btn-word" class="action" type="button" aria-label="Своё слово в небе">
+          <button id="btn-word" class="action" type="button" aria-label="Write your own word in the sky" data-i18n-attr="aria-label:fireworks.action.wordAria">
             <svg class="action-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l4.5-11L14 19M6.7 15.5h5.6M15.5 8.5L20 19l2-5"/></svg>
-            <span>Слово</span>
+            <span data-i18n="fireworks.action.word">Word</span>
           </button>
-          <button id="btn-finale" class="action accent" type="button" aria-label="Финальный салют">
+          <button id="btn-finale" class="action accent" type="button" aria-label="Finale show" data-i18n-attr="aria-label:fireworks.finale.aria">
             <svg class="action-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.9L19 9.8l-4.2 2.4L13 17l-3.4-3.4L6 16l1-5-4-2.2 5.1-1.6z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
-            <span>Финал</span>
+            <span data-i18n="fireworks.finale.label">Finale</span>
           </button>
-          <button id="btn-auto" class="action toggle on" type="button" aria-pressed="true" aria-label="Автозапуск залпов">
+          <button id="btn-auto" class="action toggle on" type="button" aria-pressed="true" aria-label="Auto-launch fireworks" data-i18n-attr="aria-label:fireworks.action.autoAria">
             <svg class="action-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4v4h-4"/></svg>
-            <span>Авто</span>
+            <span data-i18n="fireworks.action.auto">Auto</span>
           </button>
-          <button id="btn-sound" class="action toggle on" type="button" aria-pressed="true" aria-label="Звук">
+          <button id="btn-sound" class="action toggle on" type="button" aria-pressed="true" aria-label="Sound" data-i18n-attr="aria-label:fireworks.action.soundAria">
             <svg class="action-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.7 7.7 0 0 1 0 11"/></svg>
-            <span>Звук</span>
+            <span data-i18n="fireworks.action.sound">Sound</span>
           </button>
-          <button id="btn-help" class="action icon" type="button" aria-label="Как пользоваться" title="Как пользоваться">?</button>
+          <button id="btn-help" class="action icon" type="button" aria-label="How to play" title="How to play" data-i18n-attr="aria-label:fireworks.action.help;title:fireworks.action.help">?</button>
         </div>
       </div>
     </div>
@@ -65,40 +70,40 @@
 
   <div id="modal-word" class="modal" hidden>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="word-title">
-      <button class="sheet-close" type="button" data-close aria-label="Закрыть">×</button>
-      <h2 id="word-title">Своё слово</h2>
-      <p class="sheet-sub">Слова собираются в небе из искр. До 16 символов — кириллица, латиница, цифры.</p>
+      <button class="sheet-close" type="button" data-close aria-label="Close" data-i18n-attr="aria-label:fireworks.close">×</button>
+      <h2 id="word-title" data-i18n="fireworks.word.title">Your own word</h2>
+      <p class="sheet-sub" data-i18n="fireworks.word.sub">Words are drawn in the sky with sparks. Up to 16 characters — Cyrillic, Latin letters and digits.</p>
       <form id="word-form" autocomplete="off" novalidate>
         <div class="field">
-          <input id="word-input" type="text" maxlength="16" placeholder="С НОВЫМ ГОДОМ" enterkeyhint="send" autocapitalize="characters" spellcheck="false" aria-describedby="word-hint" aria-invalid="false">
+          <input id="word-input" type="text" maxlength="16" placeholder="HAPPY NEW YEAR" enterkeyhint="send" autocapitalize="characters" spellcheck="false" aria-describedby="word-hint" aria-invalid="false" data-i18n-attr="placeholder:fireworks.word.placeholder">
           <span id="word-count" class="word-count" aria-hidden="true">0/16</span>
         </div>
-        <p id="word-hint" class="word-hint" role="status" aria-live="polite">Буквы, цифры и пробел — до 16 знаков.</p>
-        <button class="primary" type="submit">Запустить в небо</button>
+        <p id="word-hint" class="word-hint" role="status" aria-live="polite" data-i18n="fireworks.word.hint">Letters, digits and spaces — up to 16 characters.</p>
+        <button class="primary" type="submit" data-i18n="fireworks.word.submit">Launch into the sky</button>
       </form>
     </div>
   </div>
 
   <div id="modal-help" class="modal" hidden>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
-      <button class="sheet-close" type="button" data-close aria-label="Закрыть">×</button>
-      <h2 id="help-title">Как запускать</h2>
+      <button class="sheet-close" type="button" data-close aria-label="Close" data-i18n-attr="aria-label:fireworks.close">×</button>
+      <h2 id="help-title" data-i18n="fireworks.help.title">How to launch</h2>
       <ul class="help-list">
-        <li><b>Тап по небу</b> — ракета взлетает к точке касания и раскрывается выбранным залпом. Можно тапать сериями.</li>
-        <li><b>Тип залпа</b> — лента внизу: микс, пион, хризантема, ива, пальма, кольцо, сердце, звезда, снежинка, кроссет, треск, двойной или спираль.</li>
-        <li><b>Слово</b> — введи до 16 символов, и они загорятся в небе искрами.</li>
-        <li><b>Финал</b> — срежиссированное шоу примерно на 20 секунд. Повторное нажатие останавливает.</li>
-        <li><b>Авто</b> — залпы запускаются сами, если экран никто не трогает.</li>
-        <li><b>Звук</b> — синтезируется прямо в браузере и включается после первого касания.</li>
+        <li data-i18n-html="fireworks.help.1"><b>Tap the sky</b> — a rocket flies to the touch point and bursts into the selected firework. Tap repeatedly for a volley.</li>
+        <li data-i18n-html="fireworks.help.2"><b>Firework type</b> — the strip below: mix, peony, chrysanthemum, willow, palm, ring, heart, star, snowflake, crossette, crackle, double or spiral.</li>
+        <li data-i18n-html="fireworks.help.3"><b>Word</b> — type up to 16 characters and they light up in the sky as sparks.</li>
+        <li data-i18n-html="fireworks.help.4"><b>Finale</b> — a choreographed show lasting about 20 seconds. Press again to stop.</li>
+        <li data-i18n-html="fireworks.help.5"><b>Auto</b> — fireworks launch on their own when the screen is untouched.</li>
+        <li data-i18n-html="fireworks.help.6"><b>Sound</b> — synthesised right in the browser and enabled after the first touch.</li>
       </ul>
-      <button class="primary" type="button" data-close>Понятно</button>
+      <button class="primary" type="button" data-close data-i18n="fireworks.help.close">Got it</button>
     </div>
   </div>
 
   <div id="nowebgl" hidden>
     <div class="sheet">
-      <h2>Нужен WebGL</h2>
-      <p class="sheet-sub">Браузер не смог запустить 3D-сцену. Попробуй открыть страницу в Chrome, Safari или Telegram последней версии.</p>
+      <h2 data-i18n="fireworks.nowebgl.title">WebGL required</h2>
+      <p class="sheet-sub" data-i18n="fireworks.nowebgl.text">The browser could not start the 3D scene. Try opening this page in the latest Chrome, Safari or Telegram.</p>
     </div>
   </div>
 </body>

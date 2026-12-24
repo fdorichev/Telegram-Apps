@@ -16,6 +16,22 @@
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-l: env(safe-area-inset-left, 0px);
   --safe-r: env(safe-area-inset-right, 0px);
+  --lang-ink: #e8f1ff;
+  --lang-ink-strong: #ffffff;
+  --lang-border: rgba(160, 200, 255, 0.22);
+  --lang-bg: rgba(12, 20, 36, 0.62);
+  --lang-bg-open: rgba(18, 28, 48, 0.86);
+  --lang-menu-bg: rgba(8, 15, 30, 0.96);
+  --lang-accent: #ffd27a;
+}
+
+.lang-slot-fixed {
+  position: fixed;
+  top: calc(12px + var(--safe-t));
+  right: calc(12px + var(--safe-r));
+  z-index: 45;
+  display: flex;
+  align-items: center;
 }
 
 * {
@@ -175,6 +191,7 @@ input:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  margin-top: 46px;
   padding: 9px 16px;
   border-radius: 999px;
   background: var(--glass-strong);

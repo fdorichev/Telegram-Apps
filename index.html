@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#05070f">
-  <meta name="description" content="Мои AI-проекты в Telegram: Портал Куб — неевклидова 3D-галерея порталов и Салютница — зимний фейерверк над ночным городом.">
-  <title>Мои AI-проекты — Telegram Apps</title>
+  <meta name="description" content="My AI projects in Telegram: Portal Cube — a non-Euclidean 3D gallery of portals, and Winter Fireworks — fireworks over a night city." data-i18n-attr="content:hub.description">
+  <title data-i18n="hub.docTitle">My AI Projects — Telegram Apps</title>
+  <link rel="stylesheet" href="./assets/i18n.css?v=274817a290">
   <script defer src="https://telegram.org/js/telegram-web-app.js?65"></script>
+  <script defer src="./assets/i18n.js?v=71b9885ae7"></script>
   <style>
     :root {
       --bg: #05070f;
@@ -104,6 +106,12 @@
       align-items: center;
       gap: 12px;
       margin-bottom: 16px;
+    }
+    .lang-slot {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      flex: none;
     }
     .brand-mark {
       width: 44px;
@@ -425,21 +433,22 @@
           </svg>
         </span>
         <div class="eyebrow">Telegram Mini Apps</div>
+        <div class="lang-slot" data-lang-switch="pill"></div>
       </div>
-      <h1>Мои <span>AI-проекты</span></h1>
-      <p class="lead">Интерактивные миры, которые открываются прямо в Telegram. Выбери проект и запусти его в одно касание.</p>
-      <div class="stats" aria-label="Кратко о проектах">
-        <span class="stat"><b>2</b> проекта</span>
-        <span class="stat"><b>4</b> мира в кубе</span>
-        <span class="stat"><b>12</b> залпов салюта</span>
+      <h1 data-i18n-html="hub.titleHtml">My <span>AI projects</span></h1>
+      <p class="lead" data-i18n="hub.lead">Interactive worlds that open right inside Telegram. Pick a project and launch it with a single tap.</p>
+      <div class="stats" aria-label="Project overview" data-i18n-attr="aria-label:hub.statsLabel">
+        <span class="stat"><b>2</b> <span data-i18n="hub.stat.projects">projects</span></span>
+        <span class="stat"><b>4</b> <span data-i18n="hub.stat.worlds">worlds in the cube</span></span>
+        <span class="stat"><b>12</b> <span data-i18n="hub.stat.volleys">firework volleys</span></span>
       </div>
     </header>
 
-    <section class="grid" aria-label="Приложения">
-      <a class="card portal" href="./portal-cube/">
+    <section class="grid" aria-label="Applications" data-i18n-attr="aria-label:hub.appsLabel">
+      <a class="card portal" href="./portal-cube/?v=10a57b2f42">
         <div class="card-art" aria-hidden="true">
-          <span class="num">01 / Portal Cube</span>
-          <span class="kind">WebGL · 3D</span>
+          <span class="num" data-i18n="hub.portal.num">01 / Portal Cube</span>
+          <span class="kind" data-i18n="hub.portal.kind">WebGL · 3D</span>
           <svg viewBox="0 0 78 78" fill="none">
             <defs>
               <linearGradient id="pc1" x1="8" y1="18" x2="52" y2="60" gradientUnits="userSpaceOnUse">
@@ -461,24 +470,24 @@
           </svg>
         </div>
         <div class="card-body">
-          <h2>Портал Куб</h2>
-          <p>Обсидиановый куб с четырьмя порталами: Canyon, Ocean, Neon City и Aurora. Вращай, приближай и входи в мир за гранью.</p>
+          <h2 data-i18n="hub.portal.title">Portal Cube</h2>
+          <p data-i18n="hub.portal.desc">An obsidian cube with four portals: Canyon, Ocean, Neon City and Aurora. Orbit, zoom in and step into the world beyond the face.</p>
           <div class="tags">
-            <span class="tag">4 мира</span>
-            <span class="tag">жесты и мышь</span>
-            <span class="tag">неевклидово</span>
+            <span class="tag" data-i18n="hub.portal.tag1">4 worlds</span>
+            <span class="tag" data-i18n="hub.portal.tag2">gestures &amp; mouse</span>
+            <span class="tag" data-i18n="hub.portal.tag3">non-Euclidean</span>
           </div>
           <span class="cta">
-            Открыть Портал Куб
+            <span data-i18n="hub.portal.cta">Open Portal Cube</span>
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
         </div>
       </a>
 
-      <a class="card salute" href="./fireworks/">
+      <a class="card salute" href="./fireworks/?v=303e2c7258">
         <div class="card-art" aria-hidden="true">
-          <span class="num">02 / Fireworks</span>
-          <span class="kind">Sound · Canvas</span>
+          <span class="num" data-i18n="hub.fireworks.num">02 / Fireworks</span>
+          <span class="kind" data-i18n="hub.fireworks.kind">Sound · Canvas</span>
           <svg viewBox="0 0 78 78" fill="none">
             <g stroke-linecap="round">
               <g stroke="#ffd27a" stroke-width="2.3">
@@ -499,35 +508,44 @@
           </svg>
         </div>
         <div class="card-body">
-          <h2>Салютница</h2>
-          <p>Запускай 12 видов залпов над заснеженным городом, пиши слово из искр и включай финал. Звук, снег и лёд — процедурные.</p>
+          <h2 data-i18n="hub.fireworks.title">Winter Fireworks</h2>
+          <p data-i18n="hub.fireworks.desc">Launch 12 kinds of firework volleys over a snowy city, write sparks in the sky and start the finale. Sound, snow and ice are procedurally generated.</p>
           <div class="tags">
-            <span class="tag">12 залпов</span>
-            <span class="tag">слово из искр</span>
-            <span class="tag">звук</span>
+            <span class="tag" data-i18n="hub.fireworks.tag1">12 volleys</span>
+            <span class="tag" data-i18n="hub.fireworks.tag2">spark word</span>
+            <span class="tag" data-i18n="hub.fireworks.tag3">sound</span>
           </div>
           <span class="cta">
-            Открыть Салютницу
+            <span data-i18n="hub.fireworks.cta">Open Winter Fireworks</span>
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
         </div>
       </a>
     </section>
 
-    <footer>Работает внутри Telegram Mini Apps и в обычном браузере · без внешних шрифтов и ассетов</footer>
+    <footer data-i18n="hub.footer">Works inside Telegram Mini Apps and in regular browsers · no external fonts or assets</footer>
   </main>
 
   <script>
     (function () {
-      var tg = window.Telegram && window.Telegram.WebApp;
-      if (!tg) return;
-      try {
-        tg.ready();
-        tg.expand();
-        if (tg.setHeaderColor) tg.setHeaderColor('#05070f');
-        if (tg.setBackgroundColor) tg.setBackgroundColor('#05070f');
-        if (tg.setBottomBarColor) tg.setBottomBarColor('#05070f');
-      } catch (e) {}
+      function initTelegram() {
+        var tg = window.Telegram && window.Telegram.WebApp;
+        if (!tg) return;
+        try {
+          tg.ready();
+          tg.expand();
+          if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+          if (tg.BackButton && tg.BackButton.hide) tg.BackButton.hide();
+          if (tg.setHeaderColor) tg.setHeaderColor('#05070f');
+          if (tg.setBackgroundColor) tg.setBackgroundColor('#05070f');
+          if (tg.setBottomBarColor) tg.setBottomBarColor('#05070f');
+        } catch (e) {}
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTelegram, { once: true });
+      } else {
+        initTelegram();
+      }
     })();
   </script>
 </body>
