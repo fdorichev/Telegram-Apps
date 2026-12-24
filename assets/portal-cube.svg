@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="25%" r="85%">
+      <stop offset="0" stop-color="#14324c"/>
+      <stop offset="1" stop-color="#050a16"/>
+    </radialGradient>
+    <linearGradient id="faceL" x1="110" y1="190" x2="250" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8fe6ff"/>
+      <stop offset="1" stop-color="#3b5bff" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="faceR" x1="270" y1="190" x2="420" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c9f3ff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#8fe6ff" stop-opacity=".15"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g stroke="#8fe6ff" stroke-linejoin="round">
+    <path d="M256 72 412 156v200L256 440 100 356V156L256 72Z" fill="none" stroke-width="10" stroke-opacity=".65"/>
+    <path d="M256 72 412 156 256 240 100 156 256 72Z" fill="url(#faceR)" stroke-width="8" stroke-opacity=".9"/>
+    <path d="M100 156v200l156 84V240L100 156Z" fill="url(#faceL)" stroke-width="8" stroke-opacity=".9"/>
+    <path d="M412 156v200l-156 84V240l156-84Z" fill="#081627" stroke-width="8" stroke-opacity=".75"/>
+  </g>
+  <circle cx="176" cy="268" r="19" fill="#fff" fill-opacity=".9"/>
+  <circle cx="332" cy="314" r="11" fill="#ffd27a"/>
+  <circle cx="154" cy="330" r="8" fill="#8fe6ff"/>
+  <circle cx="348" cy="222" r="6" fill="#c9f3ff" fill-opacity=".9"/>
+</svg>
