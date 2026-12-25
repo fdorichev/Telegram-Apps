@@ -80,7 +80,7 @@
     }
   });
 
-  document.body.appendChild(link);
+  (document.querySelector('main') || document.body).appendChild(link);
 
   document.addEventListener('tg-i18n-change', syncLabel);
 })();

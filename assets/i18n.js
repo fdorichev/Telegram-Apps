@@ -2126,6 +2126,7 @@
       var label = t('common', 'langLabel') + ': ' + LANG_NAMES[current];
       btn.setAttribute('aria-label', label);
       btn.title = label;
+      menu.setAttribute('aria-label', t('common', 'langLabel'));
 
       var code = btn.querySelector('.lang-code');
       if (code) code.textContent = LANG_CODES[current];
@@ -2171,6 +2172,7 @@
         menu.className = 'lang-menu';
         menu.hidden = true;
         menu.setAttribute('role', 'listbox');
+        menu.setAttribute('aria-label', t('common', 'langLabel'));
 
         for (var j = 0; j < LANGS.length; j++) {
           (function (code) {
