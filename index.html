@@ -14,8 +14,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000000'/%3E%3Cpath d='M16 3C17 10.6 21.4 15 29 16C21.4 17 17 21.4 16 29C15 21.4 10.6 17 3 16C10.6 15 15 10.6 16 3Z' fill='%238fe6ff'/%3E%3Ccircle cx='25' cy='7' r='2' fill='%23ffd27a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/i18n.css?v=85a07c9ae7">
   <script defer src="https://telegram.org/js/telegram-web-app.js?65"></script>
-  <script defer src="./assets/i18n.js?v=6b562c350b"></script>
-  <script defer src="./assets/snow.js?v=4c74c84e7a"></script>
+  <script defer src="./assets/qr.js?v=0d5e0dd509"></script>
+  <script defer src="./assets/i18n.js?v=d15469ca51"></script>
+  <script defer src="./assets/snow.js?v=fe3ff9a5f2"></script>
   <script>
     // Apply stored theme/animations before first paint to avoid a flash.
     (function () {
@@ -49,10 +50,14 @@
       --hero-glow: rgba(255, 255, 255, 0.06);
       --stars-op: 0.45;
       --snow: 236, 237, 241;
+      --btn-bg: #ffffff; --btn-ink: #08090b;
+      --btn-bg-hover: #e9ebef; --btn-bg-active: #dcdfe5;
+      --btn-line: #08090b; --btn-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
       --scrim: rgba(0, 0, 0, 0.58);
-      --lang-ink: #e8f1ff; --lang-ink-strong: #ffffff;
-      --lang-bg: rgba(24, 24, 28, 0.7); --lang-bg-open: rgba(26, 26, 30, 0.92);
-      --lang-menu-bg: rgba(16, 16, 19, 0.97); --lang-accent: #f4f5f7;
+      --lang-ink: #08090b; --lang-ink-strong: #000000;
+      --lang-border: #08090b;
+      --lang-bg: #ffffff; --lang-bg-open: #e9ebef;
+      --lang-menu-bg: rgba(16, 16, 19, 0.97); --lang-accent: #08090b;
       color-scheme: dark;
     }
     html[data-theme="oled"] {
@@ -69,10 +74,14 @@
       --hero-glow: rgba(255, 255, 255, 0.05);
       --stars-op: 0.45;
       --snow: 236, 237, 241;
+      --btn-bg: #ffffff; --btn-ink: #08090b;
+      --btn-bg-hover: #e9ebef; --btn-bg-active: #dcdfe5;
+      --btn-line: #08090b; --btn-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
       --scrim: rgba(0, 0, 0, 0.62);
-      --lang-ink: #e8f1ff; --lang-ink-strong: #ffffff;
-      --lang-bg: rgba(16, 16, 19, 0.7); --lang-bg-open: rgba(16, 16, 19, 0.92);
-      --lang-menu-bg: rgba(10, 10, 12, 0.97); --lang-accent: #f4f5f7;
+      --lang-ink: #08090b; --lang-ink-strong: #000000;
+      --lang-border: #08090b;
+      --lang-bg: #ffffff; --lang-bg-open: #e9ebef;
+      --lang-menu-bg: rgba(10, 10, 12, 0.97); --lang-accent: #08090b;
       color-scheme: dark;
     }
     html[data-theme="navy"] {
@@ -88,10 +97,14 @@
       --hero-glow: rgba(255, 255, 255, 0.07);
       --stars-op: 0.8;
       --snow: 226, 229, 236;
+      --btn-bg: #ffffff; --btn-ink: #08090b;
+      --btn-bg-hover: #e9ebef; --btn-bg-active: #dcdfe5;
+      --btn-line: #08090b; --btn-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
       --scrim: rgba(3, 6, 14, 0.62);
-      --lang-ink: #e8f1ff; --lang-ink-strong: #ffffff;
-      --lang-bg: rgba(10, 16, 30, 0.62); --lang-bg-open: rgba(18, 28, 48, 0.86);
-      --lang-menu-bg: rgba(8, 13, 24, 0.96); --lang-accent: #eef4ff;
+      --lang-ink: #08090b; --lang-ink-strong: #000000;
+      --lang-border: #08090b;
+      --lang-bg: #ffffff; --lang-bg-open: #e9ebef;
+      --lang-menu-bg: rgba(8, 13, 24, 0.96); --lang-accent: #08090b;
       color-scheme: dark;
     }
     html[data-theme="white"] {
@@ -107,10 +120,14 @@
       --hero-glow: rgba(20, 23, 28, 0.08);
       --stars-op: 0;
       --snow: 120, 126, 138;
+      --btn-bg: #ffffff; --btn-ink: #111419;
+      --btn-bg-hover: #f0f1f4; --btn-bg-active: #e4e6eb;
+      --btn-line: #14171c; --btn-shadow: 0 8px 20px rgba(20, 30, 50, 0.12);
       --scrim: rgba(20, 26, 38, 0.4);
-      --lang-ink: #1a1f27; --lang-ink-strong: #000000;
-      --lang-bg: rgba(255, 255, 255, 0.85); --lang-bg-open: rgba(255, 255, 255, 0.96);
-      --lang-menu-bg: rgba(255, 255, 255, 0.98); --lang-accent: #14171c;
+      --lang-ink: #111419; --lang-ink-strong: #000000;
+      --lang-border: #14171c;
+      --lang-bg: #ffffff; --lang-bg-open: #f0f1f4;
+      --lang-menu-bg: rgba(255, 255, 255, 0.98); --lang-accent: #111419;
       color-scheme: light;
     }
     html[data-theme="beige"] {
@@ -126,10 +143,14 @@
       --hero-glow: rgba(42, 35, 24, 0.09);
       --stars-op: 0;
       --snow: 128, 120, 104;
+      --btn-bg: #ffffff; --btn-ink: #1e180e;
+      --btn-bg-hover: #f4eee1; --btn-bg-active: #e9e0d0;
+      --btn-line: #2a2318; --btn-shadow: 0 8px 20px rgba(60, 45, 20, 0.14);
       --scrim: rgba(50, 40, 24, 0.44);
-      --lang-ink: #2a2318; --lang-ink-strong: #1d1608;
-      --lang-bg: rgba(255, 250, 240, 0.85); --lang-bg-open: rgba(255, 252, 246, 0.96);
-      --lang-menu-bg: rgba(252, 246, 234, 0.98); --lang-accent: #2a2318;
+      --lang-ink: #1e180e; --lang-ink-strong: #000000;
+      --lang-border: #2a2318;
+      --lang-bg: #ffffff; --lang-bg-open: #f4eee1;
+      --lang-menu-bg: rgba(252, 246, 234, 0.98); --lang-accent: #1e180e;
       color-scheme: light;
     }
 
@@ -418,16 +439,22 @@
       gap: 12px;
       min-height: 46px;
       padding: 0 15px;
-      border: 1px solid var(--line-2);
+      border: 1px solid var(--btn-line);
       border-radius: 14px;
       font-weight: 720;
       font-size: .92rem;
-      color: var(--ink);
-      background: transparent;
+      color: var(--btn-ink);
+      background: var(--btn-bg);
+      box-shadow: var(--btn-shadow);
+      transition: background .18s ease;
     }
-    .card:hover .cta, .card:focus-visible .cta { background: var(--line); }
+    .card:hover .cta, .card:focus-visible .cta { background: var(--btn-bg-hover); }
+    .card:active .cta { background: var(--btn-bg-active); }
     .cta svg { flex: none; transition: transform .2s ease; }
     .card:hover .cta svg, .card:focus-visible .cta svg { transform: translateX(3px); }
+    html[dir="rtl"] .cta svg { transform: scaleX(-1); }
+    html[dir="rtl"] .card:hover .cta svg,
+    html[dir="rtl"] .card:focus-visible .cta svg { transform: scaleX(-1) translateX(3px); }
 
     footer {
       margin-top: 20px;
@@ -474,7 +501,12 @@
       transition: background .18s ease, color .18s ease;
     }
     .dock-btn svg { width: 20px; height: 20px; }
-    .dock-btn.is-active { background: var(--line); color: var(--ink); }
+    .dock-btn:not(.is-active):hover { background: var(--line); color: var(--ink); }
+    .dock-btn.is-active {
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      box-shadow: inset 0 0 0 1px var(--btn-line), var(--btn-shadow);
+    }
     .dock-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
     /* Bottom sheets (settings / about) */
@@ -514,17 +546,28 @@
       inset-inline-end: 10px;
       width: 38px;
       height: 38px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--btn-line);
       border-radius: 50%;
-      background: var(--panel);
-      color: var(--muted);
+      background: var(--btn-bg);
+      color: var(--btn-ink);
       font-size: 18px;
       line-height: 1;
       cursor: pointer;
+      box-shadow: var(--btn-shadow);
+      transition: background .18s ease;
     }
-    .sheet-close:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+    .sheet-close:hover { background: var(--btn-bg-hover); }
+    .sheet-close:active { background: var(--btn-bg-active); }
+    .sheet-close:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
     .sheet h2 { margin: 2px 0 6px; font-size: 1.25rem; letter-spacing: -.02em; font-weight: 750; }
     .sheet .about-p { margin: 10px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+    .share { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .share-label { color: var(--muted); font-size: .86rem; letter-spacing: .06em; text-transform: uppercase; }
+    #qr-code { width: 150px; height: 150px; background: #fff; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line-2); }
+    #qr-code table { border-spacing: 0; }
+    #qr-code td { width: 10px; height: 10px; }
+    #qr-code td.black { background: #000; }
+    #copy-link { min-height: 38px; }
     .primary {
       display: flex;
       align-items: center;
@@ -532,19 +575,20 @@
       width: 100%;
       min-height: 46px;
       margin-top: 18px;
-      border: 1px solid var(--line-2);
+      border: 1px solid var(--btn-line);
       border-radius: 14px;
-      background: transparent;
-      color: var(--ink);
+      background: var(--btn-bg);
+      color: var(--btn-ink);
       font-family: inherit;
       font-size: .95rem;
       font-weight: 720;
       cursor: pointer;
-      transition: background .18s ease;
+      box-shadow: var(--btn-shadow);
+      transition: background .18s ease, transform .18s ease;
     }
-    .primary:hover { background: var(--line); }
-    html[data-theme="white"] .primary,
-    html[data-theme="beige"] .primary { color: inherit; }
+    .primary:hover { background: var(--btn-bg-hover); }
+    .primary:active { background: var(--btn-bg-active); transform: scale(.992); }
+    .primary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
     .set-row {
       display: flex;
       align-items: center;
@@ -573,14 +617,16 @@
       font-size: 10.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color .18s ease, color .18s ease;
+      transition: border-color .18s ease, color .18s ease, background .18s ease;
     }
+    .theme-opt:hover { border-color: var(--line-2); color: var(--ink); }
     .theme-opt.is-active {
-      border-color: var(--ice);
-      color: var(--ink);
-      box-shadow: inset 0 0 0 1px var(--ice);
+      border-color: var(--btn-line);
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      box-shadow: inset 0 0 0 1px var(--btn-line), var(--btn-shadow);
     }
-    .theme-opt:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+    .theme-opt:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
     .swatch {
       width: 30px;
       height: 30px;
@@ -603,8 +649,10 @@
       border-radius: 999px;
       background: var(--panel);
       cursor: pointer;
+      box-shadow: inset 0 0 0 1px var(--line);
       transition: background .2s ease, border-color .2s ease;
     }
+    .switch:hover { border-color: var(--line-2); }
     .switch .knob {
       position: absolute;
       top: 3px;
@@ -615,10 +663,14 @@
       background: var(--muted);
       transition: transform .2s ease, background .2s ease;
     }
-    .switch[aria-checked="true"] { background: var(--ice); border-color: var(--ice); }
-    .switch[aria-checked="true"] .knob { transform: translateX(20px); background: #fff; }
+    .switch[aria-checked="true"] {
+      background: var(--btn-bg);
+      border-color: var(--btn-line);
+      box-shadow: inset 0 0 0 1px var(--btn-line);
+    }
+    .switch[aria-checked="true"] .knob { transform: translateX(20px); background: var(--btn-ink); }
     html[dir="rtl"] .switch[aria-checked="true"] .knob { transform: translateX(-20px); }
-    .switch:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
+    .switch:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
     .seg {
       display: flex;
@@ -641,17 +693,82 @@
       cursor: pointer;
       transition: background .16s ease, color .16s ease;
     }
-    .seg button.is-on { background: var(--ink); color: var(--bg); }
-    .seg button:focus-visible { outline: 2px solid var(--ice); outline-offset: 1px; }
+    .seg button:hover { color: var(--ink); }
+    .seg button.is-on {
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      box-shadow: inset 0 0 0 1px var(--btn-line);
+    }
+    .seg button.is-on:hover { background: var(--btn-bg-hover); color: var(--btn-ink); }
+    .seg button:active { background: var(--btn-bg-active); }
+    .seg button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
     .seg.is-disabled { opacity: .45; pointer-events: none; }
 
-    /* Language switcher tweaks for light themes (i18n.css defaults are dark) */
-    html[data-theme="white"] .lang-option,
-    html[data-theme="beige"] .lang-option { color: var(--ink); }
-    html[data-theme="white"] .lang-option:hover,
-    html[data-theme="beige"] .lang-option:hover { background: var(--line); }
-    html[data-theme="white"] .lang-option.is-active,
-    html[data-theme="beige"] .lang-option.is-active { color: var(--lang-accent); }
+    /* Ambient effect picker */
+    .fx-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .fx-picker {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .fx-opt {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color .18s ease, color .18s ease, background .18s ease;
+    }
+    .fx-opt:hover { border-color: var(--line-2); color: var(--ink); }
+    .fx-opt:active:not(.is-active) { background: var(--line); color: var(--ink); }
+    .fx-opt.is-active {
+      border-color: var(--btn-line);
+      background: var(--btn-bg);
+      color: var(--btn-ink);
+      box-shadow: inset 0 0 0 1px var(--btn-line), var(--btn-shadow);
+    }
+    .fx-opt.is-active:hover { background: var(--btn-bg-hover); color: var(--btn-ink); }
+    .fx-opt.is-active:active { background: var(--btn-bg-active); color: var(--btn-ink); }
+    .fx-opt:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .fx-picker.is-disabled,
+    .fx-density.is-disabled { opacity: .45; pointer-events: none; }
+    .fx-density {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+    }
+    .fx-density-label {
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 550;
+    }
+
+    /* Monochrome language menu states (shared i18n.css uses a blue accent). */
+    .lang-option { color: var(--ink); }
+    .lang-option:hover,
+    .lang-option:focus-visible { background: var(--line); color: var(--ink); }
+    .lang-option:focus-visible { box-shadow: inset 0 0 0 1px var(--ink); }
+    .lang-option[aria-selected="true"] { background: var(--line-2); color: var(--ink); }
+    .lang-option[aria-selected="true"]:hover { background: var(--line-2); }
+    .lang-mark { color: var(--ink); }
 
     .card.soon {
       border-style: dashed;
@@ -789,7 +906,7 @@
     </section>
 
     <section class="grid" id="projects" aria-label="Applications" data-i18n-attr="aria-label:hub.appsLabel">
-      <a class="card portal" href="./portal-cube/?v=93081d970d" data-app>
+      <a class="card portal" href="./portal-cube/?v=fa4cc8dfd5" data-app>
         <div class="card-art" aria-hidden="true">
           <span class="num" data-i18n="hub.portal.num">01 / Portal Cube</span>
           <span class="kind" data-i18n="hub.portal.kind">WebGL · 3D</span>
@@ -810,7 +927,7 @@
         </div>
       </a>
 
-      <a class="card salute" href="./fireworks/?v=4ec15c20f5" data-app>
+      <a class="card salute" href="./fireworks/?v=549b0b4222" data-app>
         <div class="card-art" aria-hidden="true">
           <span class="num" data-i18n="hub.fireworks.num">02 / Fireworks</span>
           <span class="kind" data-i18n="hub.fireworks.kind">Sound · Canvas</span>
@@ -908,16 +1025,37 @@
         </div>
       </div>
 
-      <div class="set-row">
-        <span class="set-label" data-i18n="hub.settings.snow">Snowflakes</span>
-        <span class="set-controls">
-          <button class="switch" id="sw-snow" type="button" role="switch" aria-checked="true"><span class="knob"></span></button>
-          <span class="seg" id="seg-snow">
+      <div class="set-row col">
+        <div class="fx-head">
+          <span class="set-label" data-i18n="hub.settings.fx">Effect</span>
+          <button class="switch" id="sw-fx" type="button" role="switch" aria-checked="true"
+                  aria-label="Effect" data-i18n-attr="aria-label:hub.settings.fx">
+            <span class="knob"></span>
+          </button>
+        </div>
+        <div class="fx-picker" id="fx-picker" role="group" aria-label="Effect"
+             data-i18n-attr="aria-label:hub.settings.fx">
+          <button class="fx-opt is-active" type="button" data-fx-set="snow" aria-pressed="true"
+                  data-i18n="hub.fx.snow">Snowflakes</button>
+          <button class="fx-opt" type="button" data-fx-set="stars" aria-pressed="false"
+                  data-i18n="hub.fx.stars">Star dust</button>
+          <button class="fx-opt" type="button" data-fx-set="bubbles" aria-pressed="false"
+                  data-i18n="hub.fx.bubbles">Bubbles</button>
+          <button class="fx-opt" type="button" data-fx-set="sparks" aria-pressed="false"
+                  data-i18n="hub.fx.sparks">Sparks</button>
+          <button class="fx-opt" type="button" data-fx-set="matrix" aria-pressed="false"
+                  data-i18n="hub.fx.matrix">Digital rain</button>
+          <button class="fx-opt" type="button" data-fx-set="aurora" aria-pressed="false"
+                  data-i18n="hub.fx.aurora">Aurora</button>
+        </div>
+        <div class="fx-density" id="fx-density">
+          <span class="fx-density-label" data-i18n="hub.settings.density">Density</span>
+          <span class="seg" id="seg-density">
             <button type="button" data-density="few" data-i18n="hub.snow.few">Few</button>
             <button type="button" data-density="mid" class="is-on" data-i18n="hub.snow.mid">Medium</button>
             <button type="button" data-density="many" data-i18n="hub.snow.many">Lots</button>
           </span>
-        </span>
+        </div>
       </div>
 
       <div class="set-row">
@@ -953,6 +1091,11 @@
         <a class="tag" href="https://t.me/fdorichev" target="_blank" rel="noopener">@fdorichev ↗</a>
         <a class="tag" href="https://t.me/+lumGzOJSuYRhZDdi" target="_blank" rel="noopener">просто Федос ↗</a>
       </div>
+      <div class="share" style="margin: 14px 0 8px">
+        <span class="share-label" data-i18n="hub.share.label">Поделиться:</span>
+        <div id="qr-code"></div>
+        <button class="cta" type="button" id="copy-link" data-i18n="hub.share.copy">Скопировать ссылку</button>
+      </div>
       <button class="primary" type="button" data-sheet-close data-i18n="hub.about.close">Got it</button>
     </div>
   </div>
@@ -963,10 +1106,12 @@
       var LS = {
         theme: 'hub.theme',
         snow: 'hub.snow',
+        fx: 'hub.fx',
         density: 'hub.snowDensity',
         anim: 'hub.anim',
         grid: 'hub.grid'
       };
+      var FX_TYPES = ['snow', 'stars', 'bubbles', 'sparks', 'matrix', 'aurora'];
       function load(key, fallback) {
         try {
           var v = window.localStorage.getItem(key);
@@ -1034,22 +1179,65 @@
         save(LS.grid, g === 'one' ? 'one' : 'auto');
       }
 
-      function applySnow(on) {
+      function getFx() {
+        return window.__hubFx || window.__hubSnow || null;
+      }
+
+      function refreshFx() {
+        var fx = getFx();
+        if (fx && fx.refresh) {
+          try { fx.refresh(); } catch (e) {}
+        }
+      }
+
+      function normFxType(t) {
+        return FX_TYPES.indexOf(t) >= 0 ? t : 'snow';
+      }
+
+      function normDensity(d) {
+        return (d === 'few' || d === 'many') ? d : 'mid';
+      }
+
+      function applyFxEnabled(on) {
         save(LS.snow, on ? 'on' : 'off');
-        if (window.__hubSnow) window.__hubSnow.setEnabled(on);
-        var sw = document.getElementById('sw-snow');
+        var fx = getFx();
+        if (fx && fx.setEnabled) {
+          try { fx.setEnabled(on); } catch (e) {}
+        }
+        var sw = document.getElementById('sw-fx');
         if (sw) sw.setAttribute('aria-checked', on ? 'true' : 'false');
-        var seg = document.getElementById('seg-snow');
-        if (seg) seg.classList.toggle('is-disabled', !on);
+        var picker = document.getElementById('fx-picker');
+        if (picker) picker.classList.toggle('is-disabled', !on);
+        var density = document.getElementById('fx-density');
+        if (density) density.classList.toggle('is-disabled', !on);
+      }
+
+      function applyFxType(t) {
+        t = normFxType(t);
+        var fx = getFx();
+        if (fx && fx.setType) {
+          try { fx.setType(t); } catch (e) {}
+        }
+        each('.fx-opt', function (b) {
+          var on = b.getAttribute('data-fx-set') === t;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        save(LS.fx, t);
       }
 
       function applyDensity(d) {
-        if (window.__hubSnow) window.__hubSnow.setDensity(d);
-        each('#seg-snow button', function (b) {
+        d = normDensity(d);
+        var fx = getFx();
+        if (fx && fx.setDensity) {
+          try { fx.setDensity(d); } catch (e) {}
+        }
+        each('#seg-density button', function (b) {
           var on = b.getAttribute('data-density') === d;
           b.classList.toggle('is-on', on);
           b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
+        save(LS.density, d);
       }
 
       function each(sel, fn) {
@@ -1117,7 +1305,7 @@
               var r = resolveTheme('auto');
               doc.setAttribute('data-theme', r);
               setMetaTheme(THEME_META[r] || THEME_META.black);
-              if (window.__hubSnow) window.__hubSnow.refresh();
+              refreshFx();
             }
           };
           if (mq.addEventListener) mq.addEventListener('change', onScheme);
@@ -1129,14 +1317,17 @@
 
         applyGrid(load(LS.grid, 'auto'));
 
-        var storedSnow = load(LS.snow, '');
-        var snowOn = storedSnow === ''
-          ? (window.__hubSnow ? window.__hubSnow.enabled : !reduced)
-          : storedSnow === 'on';
-        applySnow(snowOn);
-        applyDensity(window.__hubSnow ? window.__hubSnow.density : load(LS.density, 'mid'));
+        var fx = getFx();
+        applyFxType(load(LS.fx, 'snow'));
 
-        if (window.__hubSnow && snowOn) window.__hubSnow.refresh();
+        var storedSnow = load(LS.snow, '');
+        var fxOn = storedSnow === ''
+          ? (fx && typeof fx.enabled === 'boolean' ? fx.enabled : !reduced)
+          : storedSnow === 'on';
+        applyFxEnabled(fxOn);
+        applyDensity(fx && fx.density ? fx.density : load(LS.density, 'mid'));
+
+        if (fx && fx.refresh && fxOn) refreshFx();
 
         /* Controls */
         each('.theme-opt', function (b) {
@@ -1144,11 +1335,16 @@
             applyTheme(b.getAttribute('data-theme-set'));
           });
         });
-        document.getElementById('sw-snow').addEventListener('click', function () {
+        document.getElementById('sw-fx').addEventListener('click', function () {
           var on = this.getAttribute('aria-checked') !== 'true';
-          applySnow(on);
+          applyFxEnabled(on);
         });
-        each('#seg-snow button', function (b) {
+        each('.fx-opt', function (b) {
+          b.addEventListener('click', function () {
+            applyFxType(b.getAttribute('data-fx-set'));
+          });
+        });
+        each('#seg-density button', function (b) {
           b.addEventListener('click', function () {
             applyDensity(b.getAttribute('data-density'));
           });
@@ -1191,9 +1387,9 @@
           if (e.key === 'Escape' && anySheetOpen()) closeSheets();
         });
 
-        /* Keep snow colour in sync when the theme changes */
+        /* Keep effect colour in sync when the theme changes */
         document.addEventListener('hub-theme', function () {
-          if (window.__hubSnow) window.__hubSnow.refresh();
+          refreshFx();
         });
 
         /* Полоска прогресса прокрутки */
@@ -1220,6 +1416,41 @@
           };
           updSPB();
           setInterval(updSPB, 60000);
+        }
+
+        /* QR-код в шторке «О проекте» */
+        var qrWrap = document.getElementById('qr-code');
+        var copyBtn = document.getElementById('copy-link');
+        if (qrWrap && window.QRCode && window.QRCode.encode) {
+          var url = location.origin + location.pathname;
+          var matrix = QRCode.encode(url);
+          if (matrix) {
+            var size = matrix.length;
+            var cell = Math.floor(150 / size);
+            var html = '<table style="border-spacing:0">';
+            for (var r = 0; r < size; r++) {
+              html += '<tr>';
+              for (var c = 0; c < size; c++)
+                html += '<td style="width:' + cell + 'px;height:' + cell + 'px" class="' + (matrix[r][c] ? 'black' : '') + '"></td>';
+              html += '</tr>';
+            }
+            html += '</table>';
+            qrWrap.innerHTML = html;
+          }
+        }
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            var url = location.origin + location.pathname;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(function () {
+                var old = copyBtn.textContent;
+                copyBtn.textContent = 'Скопировано';
+                setTimeout(function () { copyBtn.textContent = old; }, 1500);
+              });
+            } else {
+              prompt('Скопируйте ссылку:', url);
+            }
+          });
         }
       }
 
