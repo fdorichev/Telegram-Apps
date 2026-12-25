@@ -14,9 +14,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000000'/%3E%3Cpath d='M16 3C17 10.6 21.4 15 29 16C21.4 17 17 21.4 16 29C15 21.4 10.6 17 3 16C10.6 15 15 10.6 16 3Z' fill='%238fe6ff'/%3E%3Ccircle cx='25' cy='7' r='2' fill='%23ffd27a'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./assets/i18n.css?v=85a07c9ae7">
   <script defer src="https://telegram.org/js/telegram-web-app.js?65"></script>
-  <script defer src="./assets/qr.js?v=0d5e0dd509"></script>
-  <script defer src="./assets/i18n.js?v=d15469ca51"></script>
-  <script defer src="./assets/snow.js?v=fe3ff9a5f2"></script>
+  <script defer src="./assets/qr.js?v=79491812ff"></script>
+  <script defer src="./assets/i18n.js?v=cd7585fbfb"></script>
+  <script defer src="./assets/snow.js?v=edfaecfa30"></script>
   <script>
     // Apply stored theme/animations before first paint to avoid a flash.
     (function () {
@@ -563,11 +563,9 @@
     .sheet .about-p { margin: 10px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
     .share { display: flex; flex-direction: column; align-items: center; gap: 8px; }
     .share-label { color: var(--muted); font-size: .86rem; letter-spacing: .06em; text-transform: uppercase; }
-    #qr-code { width: 150px; height: 150px; background: #fff; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line-2); }
-    #qr-code table { border-spacing: 0; }
-    #qr-code td { width: 10px; height: 10px; }
-    #qr-code td.black { background: #000; }
-    #copy-link { min-height: 38px; }
+    #qr-code { width: 176px; height: 176px; background: #fff; border-radius: 14px; padding: 8px; }
+    #qr-code svg { width: 100%; height: 100%; display: block; }
+    .share .primary { margin-top: 2px; }
     .primary {
       display: flex;
       align-items: center;
@@ -906,7 +904,7 @@
     </section>
 
     <section class="grid" id="projects" aria-label="Applications" data-i18n-attr="aria-label:hub.appsLabel">
-      <a class="card portal" href="./portal-cube/?v=fa4cc8dfd5" data-app>
+      <a class="card portal" href="./portal-cube/?v=83cf56f567" data-app>
         <div class="card-art" aria-hidden="true">
           <span class="num" data-i18n="hub.portal.num">01 / Portal Cube</span>
           <span class="kind" data-i18n="hub.portal.kind">WebGL · 3D</span>
@@ -927,7 +925,7 @@
         </div>
       </a>
 
-      <a class="card salute" href="./fireworks/?v=549b0b4222" data-app>
+      <a class="card salute" href="./fireworks/?v=4199767c74" data-app>
         <div class="card-art" aria-hidden="true">
           <span class="num" data-i18n="hub.fireworks.num">02 / Fireworks</span>
           <span class="kind" data-i18n="hub.fireworks.kind">Sound · Canvas</span>
@@ -1094,7 +1092,8 @@
       <div class="share" style="margin: 14px 0 8px">
         <span class="share-label" data-i18n="hub.share.label">Поделиться:</span>
         <div id="qr-code"></div>
-        <button class="cta" type="button" id="copy-link" data-i18n="hub.share.copy">Скопировать ссылку</button>
+        <button class="primary" type="button" id="copy-link" data-i18n="hub.share.copy">Скопировать ссылку</button>
+        <span hidden id="share-copied" data-i18n="hub.share.copied">Скопировано!</span>
       </div>
       <button class="primary" type="button" data-sheet-close data-i18n="hub.about.close">Got it</button>
     </div>
@@ -1418,37 +1417,48 @@
           setInterval(updSPB, 60000);
         }
 
-        /* QR-код в шторке «О проекте» */
+        /* QR-код в шторке «О проекте»: SVG с тихой зоной 4 модуля */
         var qrWrap = document.getElementById('qr-code');
         var copyBtn = document.getElementById('copy-link');
         if (qrWrap && window.QRCode && window.QRCode.encode) {
-          var url = location.origin + location.pathname;
-          var matrix = QRCode.encode(url);
+          var hubUrl = location.origin + location.pathname;
+          var matrix = QRCode.encode(hubUrl);
           if (matrix) {
-            var size = matrix.length;
-            var cell = Math.floor(150 / size);
-            var html = '<table style="border-spacing:0">';
-            for (var r = 0; r < size; r++) {
-              html += '<tr>';
-              for (var c = 0; c < size; c++)
-                html += '<td style="width:' + cell + 'px;height:' + cell + 'px" class="' + (matrix[r][c] ? 'black' : '') + '"></td>';
-              html += '</tr>';
-            }
-            html += '</table>';
-            qrWrap.innerHTML = html;
+            var n = matrix.length;
+            var quiet = 4;
+            var dim = n + quiet * 2;
+            var d = '';
+            for (var r = 0; r < n; r++)
+              for (var c = 0; c < n; c++)
+                if (matrix[r][c]) d += 'M' + (c + quiet) + ' ' + (r + quiet) + 'h1v1h-1z';
+            qrWrap.innerHTML =
+              '<svg viewBox="0 0 ' + dim + ' ' + dim + '" role="img" aria-label="QR: ' + hubUrl + '">' +
+              '<rect width="' + dim + '" height="' + dim + '" fill="#fff"/>' +
+              '<path d="' + d + '" fill="#000" shape-rendering="crispEdges"/></svg>';
           }
         }
         if (copyBtn) {
           copyBtn.addEventListener('click', function () {
             var url = location.origin + location.pathname;
+            var done = function () {
+              var copiedEl = document.getElementById('share-copied');
+              var msg = copiedEl ? copiedEl.textContent : '✓';
+              var old = copyBtn.textContent;
+              copyBtn.textContent = msg;
+              setTimeout(function () { copyBtn.textContent = old; }, 1600);
+            };
             if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(url).then(function () {
-                var old = copyBtn.textContent;
-                copyBtn.textContent = 'Скопировано';
-                setTimeout(function () { copyBtn.textContent = old; }, 1500);
-              });
+              navigator.clipboard.writeText(url).then(done, done);
             } else {
-              prompt('Скопируйте ссылку:', url);
+              var ta = document.createElement('textarea');
+              ta.value = url;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); } catch (e) {}
+              document.body.removeChild(ta);
+              done();
             }
           });
         }
