@@ -59,10 +59,30 @@
     return Math.floor(rawModules(ver) / 8) - ECC_PER_BLOCK[i] * NUM_BLOCKS[i];
   }
 
+  // UTF-8 кодирование (байтовый режим QR подразумевает UTF-8 по спецификации).
+  // Одиночные суррогаты заменяются на U+FFFD, как это делает TextEncoder.
+  function toUtf8(str) {
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length &&
+               str.charCodeAt(i + 1) >= 0xdc00 && str.charCodeAt(i + 1) <= 0xdfff) {
+        var cp = ((c - 0xd800) << 10) + (str.charCodeAt(i + 1) - 0xdc00) + 0x10000;
+        out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+        i++;
+      } else if (c >= 0xd800 && c <= 0xdfff) {
+        out.push(0xef, 0xbf, 0xbd); // U+FFFD
+      } else {
+        out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      }
+    }
+    return out;
+  }
+
   function encode(text) {
-    // Байты (Latin-1); для URL этого достаточно
-    var bytes = [];
-    for (var i = 0; i < text.length; i++) bytes.push(text.charCodeAt(i) & 0xff);
+    var bytes = toUtf8(String(text));
 
     // Подбор версии
     var ver = 0;

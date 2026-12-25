@@ -152,6 +152,7 @@
         'share.label': 'Share:',
         'share.copy': 'Copy link',
         'share.copied': 'Copied!',
+        'share.copyFail': 'Copy failed',
       },
       ru: {
         docTitle: 'Мои AI-проекты — Telegram Apps',
@@ -225,6 +226,7 @@
         'share.label': 'Поделиться:',
         'share.copy': 'Скопировать ссылку',
         'share.copied': 'Скопировано!',
+        'share.copyFail': 'Не удалось скопировать',
       },
       zh: {
         docTitle: '我的 AI 项目 — Telegram Apps',
@@ -298,6 +300,7 @@
         'share.label': '分享:',
         'share.copy': '复制链接',
         'share.copied': '已复制！',
+        'share.copyFail': '复制失败',
       },
       fr: {
         docTitle: 'Mes projets IA — Telegram Apps',
@@ -371,6 +374,7 @@
         'share.label': 'Partager:',
         'share.copy': 'Copier le lien',
         'share.copied': 'Copié !',
+        'share.copyFail': 'Échec de la copie',
       },
       ja: {
         docTitle: '私の AI プロジェクト — Telegram Apps',
@@ -444,6 +448,7 @@
         'share.label': 'シェア:',
         'share.copy': 'リンクをコピー',
         'share.copied': 'コピーしました！',
+        'share.copyFail': 'コピーできませんでした',
       },
       es: {
         docTitle: "Mis proyectos de IA — Telegram Apps",
@@ -517,6 +522,7 @@
         'share.label': 'Compartir:',
         'share.copy': 'Copiar enlace',
         'share.copied': '¡Copiado!',
+        'share.copyFail': 'No se pudo copiar',
       },
       pt: {
         docTitle: "Meus projetos de IA — Telegram Apps",
@@ -590,6 +596,7 @@
         'share.label': 'Compartilhar:',
         'share.copy': 'Copiar link',
         'share.copied': 'Copiado!',
+        'share.copyFail': 'Falha ao copiar',
       },
       de: {
         docTitle: "Meine KI-Projekte — Telegram Apps",
@@ -663,6 +670,7 @@
         'share.label': 'Teilen:',
         'share.copy': 'Link kopieren',
         'share.copied': 'Kopiert!',
+        'share.copyFail': 'Kopieren fehlgeschlagen',
       },
       id: {
         docTitle: "Proyek AI saya — Telegram Apps",
@@ -736,6 +744,7 @@
         'share.label': 'Bagikan:',
         'share.copy': 'Salin tautan',
         'share.copied': 'Tersalin!',
+        'share.copyFail': 'Gagal menyalin',
       },
       tr: {
         docTitle: "Yapay zekâ projelerim — Telegram Apps",
@@ -809,6 +818,7 @@
         'share.label': 'Paylaş:',
         'share.copy': 'Bağlantıyı kopyala',
         'share.copied': 'Kopyalandı!',
+        'share.copyFail': 'Kopyalanamadı',
       },
       ar: {
         docTitle: "مشاريعي في الذكاء الاصطناعي — Telegram Apps",
@@ -882,6 +892,7 @@
         'share.label': 'مشاركة:',
         'share.copy': 'نسخ الرابط',
         'share.copied': 'تم النسخ!',
+        'share.copyFail': 'تعذّر النسخ',
       }
     },
 

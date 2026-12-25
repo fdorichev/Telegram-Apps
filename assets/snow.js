@@ -69,6 +69,22 @@
   canvas.setAttribute('aria-hidden', 'true');
   var ctx = canvas.getContext('2d');
 
+  if (!ctx) {
+    // Canvas 2D недоступен (некоторые WebView/режимы экономии): тихо отключаем
+    // движок, приложение продолжает работать без фоновых эффектов.
+    window.__hubFx = {
+      setEnabled: function (on) { write(KEY_ON, on ? 'on' : 'off'); },
+      setType: function (t) { write(KEY_FX, normalizeType(t)); },
+      setDensity: function (d) { write(KEY_DENSITY, normalizeDensity(d)); },
+      refresh: function () {},
+      get enabled() { return false; },
+      get type() { return normalizeType(read(KEY_FX, 'snow')); },
+      get density() { return normalizeDensity(read(KEY_DENSITY, 'mid')); }
+    };
+    window.__hubSnow = window.__hubFx;
+    return;
+  }
+
   var rgb = [235, 242, 255];
   var type = normalizeType(read(KEY_FX, 'snow'));
   var density = normalizeDensity(read(KEY_DENSITY, 'mid'));
