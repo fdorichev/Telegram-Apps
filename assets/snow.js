@@ -1,5 +1,5 @@
 // Canvas ambient effects for the hub. Zero dependencies.
-// Effects: snow, stars, bubbles, sparks, matrix, aurora.
+// Effects: snow, stars, bubbles, sparks, matrix, meteor.
 // Settings live in localStorage: hub.snow ("on"/"off"), hub.fx (effect id),
 // hub.snowDensity ("few"/"mid"/"many"). Respects prefers-reduced-motion and
 // pauses when the tab is hidden. Colour follows the --snow CSS variable.
@@ -16,7 +16,7 @@
     bubbles: true,
     sparks: true,
     matrix: true,
-    aurora: true
+    meteor: true
   };
   var TAU = Math.PI * 2;
 
@@ -40,6 +40,8 @@
   }
 
   function normalizeType(t) {
+    // миграция: aurora заменена на meteor
+    if (t === 'aurora') t = 'meteor';
     return typeof t === 'string' && has(VALID_FX, t) ? t : 'snow';
   }
 
@@ -1161,162 +1163,148 @@
   };
 
   // ---------------------------------------------------------------------------
-  // 6. Aurora: soft wavy curtains with gradient fills, low alpha, no blur.
+  // 6. Meteors: meteor shower over a sparse dim starfield. Streaks with
+  // gradient tails and glowing heads; a few tiny twinkling stars fill the
+  // gaps so the night sky never looks empty.
   // ---------------------------------------------------------------------------
-  var auroraFx = {
+  var meteorFx = {
     W: 0,
     H: 0,
-    ribbons: [],
-    buildSprites: function () {},
+    meteors: [],
+    stars: [],
+    head: null,
+    headBright: null,
+    timer: 0.4,
+    buildSprites: function () {
+      this.head = makeGlow(48, [
+        [0, 1],
+        [0.1, 0.9],
+        [0.3, 0.4],
+        [0.65, 0.08],
+        [1, 0]
+      ]);
+      this.headBright = makeGlow(72, [
+        [0, 1],
+        [0.08, 0.95],
+        [0.26, 0.5],
+        [0.58, 0.14],
+        [1, 0]
+      ]);
+    },
     layout: function (W, H) {
       this.W = W;
       this.H = H;
-      var n = density === 'few' ? 2 : density === 'many' ? 5 : 3;
-      var offW = Math.max(1, Math.round(W * 0.3));
-      var offH = Math.max(1, Math.round(H * 0.3));
-      this.buf = newCanvas(offW, offH);
-      this.bctx = this.buf.getContext('2d');
-      this.offW = offW;
-      this.offH = offH;
+      this.meteors = [];
+      this.timer = rand(0.3, 0.9);
+      var n = density === 'few' ? 6 : density === 'many' ? 22 : 12;
       var list = [];
       for (var i = 0; i < n; i++) {
-        var frac = (i + 0.5) / n;
-        var strength = rand(0.75, 1);
-        if (n >= 5) strength *= 0.82;
-        else if (n === 4) strength *= 0.88;
-        var dir = Math.random() < 0.5 ? -1 : 1;
-        var center = (0.14 + frac * 0.72 + rand(-0.07, 0.07)) * W;
-        var rw = rand(0.46, 0.82) * W * (n >= 5 ? 0.86 : 1);
-        if (rw > W * 0.96) rw = W * 0.96;
-        var x0 = center - rw / 2;
-        var x1 = center + rw / 2;
         list.push({
-          x0: x0,
-          x1: x1,
-          baseY: (-0.12 + frac * 0.24) * H + rand(-0.05, 0.05) * H,
-          height: rand(0.55, 0.95) * H,
-          amp1: rand(0.045, 0.085) * H,
-          amp2: rand(0.012, 0.028) * H,
-          f1: rand(0.0018, 0.0038),
-          f2: rand(0.0034, 0.0068),
-          sp1: rand(0.06, 0.14) * dir,
-          sp2: rand(0.09, 0.2) * dir,
-          ph1: rand(0, TAU),
-          ph2: rand(0, TAU),
-          hmod: rand(0.05, 0.13) * H,
-          fh: rand(0.0014, 0.003),
-          sph: rand(0.05, 0.12) * dir,
-          phh: rand(0, TAU),
-          alpha: rand(0.15, 0.21) * strength,
-          edgeH: rand(0.04, 0.08) * H
+          x: rand(0, W),
+          y: rand(0, H * 0.75),
+          freq: rand(0.5, 2.2),
+          phase: rand(0, TAU),
+          size: rand(1.6, 3.6),
+          opacity: rand(0.1, 0.28)
         });
       }
-      this.ribbons = list;
+      this.stars = list;
     },
-    step: function () {},
-    topAt: function (q, x, t) {
-      return (
-        q.baseY +
-        Math.sin(x * q.f1 + t * q.sp1 + q.ph1) * q.amp1 +
-        Math.sin(x * q.f2 - t * q.sp2 + q.ph2) * q.amp2
-      );
-    },
-    bottomAt: function (q, x, t) {
-      return (
-        q.baseY + q.height +
-        Math.sin(x * q.f1 + t * q.sp1 + q.ph1 + 0.75) * q.amp1 * 0.85 +
-        Math.sin(x * q.f2 - t * q.sp2 + q.ph2) * q.amp2 * 0.5 +
-        Math.sin(x * q.fh + t * q.sph + q.phh) * q.hmod
-      );
-    },
-    draw: function (ctx, t) {
-      if (!this.ribbons.length || !this.buf) return;
-      var bctx = this.bctx;
+    spawn: function () {
       var W = this.W;
       var H = this.H;
-      var self = this;
-      var step = 10;
-      for (var r = 0; r < this.ribbons.length; r++) {
-        var q = this.ribbons[r];
-        bctx.setTransform(this.offW / W, 0, 0, this.offH / H, 0, 0);
-        bctx.globalCompositeOperation = 'source-over';
-        bctx.globalAlpha = 1;
-        bctx.clearRect(0, 0, W, H);
-
-        var yTopMin = q.baseY - q.amp1 - q.amp2;
-        var yTopMax = q.baseY + q.amp1 + q.amp2;
-        var yMin = yTopMin - 4;
-        var yMax = q.baseY + q.height + q.amp1 + q.hmod + 6;
-        var grad = bctx.createLinearGradient(0, yMin, 0, yMax);
-        grad.addColorStop(0, col(0));
-        grad.addColorStop(0.12, col(q.alpha * 0.2));
-        grad.addColorStop(0.34, col(q.alpha * 0.68));
-        grad.addColorStop(0.52, col(q.alpha));
-        grad.addColorStop(0.72, col(q.alpha * 0.52));
-        grad.addColorStop(0.9, col(q.alpha * 0.12));
-        grad.addColorStop(1, col(0));
-
-        var x;
-        bctx.beginPath();
-        x = q.x0;
-        bctx.moveTo(x, self.topAt(q, x, t));
-        for (x = q.x0 + step; x < q.x1; x += step) {
-          bctx.lineTo(x, self.topAt(q, x, t));
-        }
-        bctx.lineTo(q.x1, self.topAt(q, q.x1, t));
-        for (x = q.x1; x > q.x0; x -= step) {
-          bctx.lineTo(x, self.bottomAt(q, x, t));
-        }
-        bctx.lineTo(q.x0, self.bottomAt(q, q.x0, t));
-        bctx.closePath();
-        bctx.fillStyle = grad;
-        bctx.fill();
-
-        var eMin = yTopMin - 2;
-        var eMax = yTopMax + q.edgeH + 4;
-        var eGrad = bctx.createLinearGradient(0, eMin, 0, eMax);
-        eGrad.addColorStop(0, col(0));
-        eGrad.addColorStop(0.18, col(q.alpha * 0.65));
-        eGrad.addColorStop(0.48, col(q.alpha * 1.2));
-        eGrad.addColorStop(0.78, col(q.alpha * 0.35));
-        eGrad.addColorStop(1, col(0));
-        bctx.beginPath();
-        bctx.moveTo(q.x0, self.topAt(q, q.x0, t) - 1);
-        for (x = q.x0 + step; x < q.x1; x += step) {
-          bctx.lineTo(x, self.topAt(q, x, t) - 1);
-        }
-        bctx.lineTo(q.x1, self.topAt(q, q.x1, t) - 1);
-        for (x = q.x1; x > q.x0; x -= step) {
-          var eh =
-            q.edgeH *
-            (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(x * q.fh + t * q.sph + q.phh)));
-          if (eh < 4) eh = 4;
-          bctx.lineTo(x, self.topAt(q, x, t) + eh);
-        }
-        var eh0 =
-          q.edgeH *
-          (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(q.x0 * q.fh + t * q.sph + q.phh)));
-        if (eh0 < 4) eh0 = 4;
-        bctx.lineTo(q.x0, self.topAt(q, q.x0, t) + eh0);
-        bctx.closePath();
-        bctx.fillStyle = eGrad;
-        bctx.fill();
-
-        bctx.globalCompositeOperation = 'destination-in';
-        var hg = bctx.createLinearGradient(q.x0, 0, q.x1, 0);
-        hg.addColorStop(0, 'rgba(0,0,0,0)');
-        hg.addColorStop(0.16, 'rgba(0,0,0,0.42)');
-        hg.addColorStop(0.38, 'rgba(0,0,0,0.9)');
-        hg.addColorStop(0.58, 'rgba(0,0,0,1)');
-        hg.addColorStop(0.8, 'rgba(0,0,0,0.62)');
-        hg.addColorStop(1, 'rgba(0,0,0,0)');
-        bctx.fillStyle = hg;
-        bctx.fillRect(q.x0, 0, q.x1 - q.x0, H);
-        bctx.globalCompositeOperation = 'source-over';
-
-        ctx.globalAlpha = 1;
-        ctx.drawImage(this.buf, 0, 0, this.offW, this.offH, 0, 0, W, H);
+      var left = Math.random() < 0.5;
+      var ang = rand(0.28, 0.6);
+      var speed = rand(230, 430);
+      var bright = Math.random() < 0.22;
+      this.meteors.push({
+        x: left ? rand(W * 0.35, W * 1.05) : rand(-W * 0.05, W * 0.65),
+        y: rand(-20, H * 0.34),
+        vx: Math.cos(ang) * speed * (left ? -1 : 1),
+        vy: Math.sin(ang) * speed,
+        life: rand(0.8, 1.6),
+        age: 0,
+        len: rand(90, 240) * (bright ? 1.35 : 1),
+        size: bright ? rand(2.4, 3.4) : rand(1.2, 2.1),
+        bright: bright
+      });
+    },
+    step: function (dt, t) {
+      var maxCount = density === 'few' ? 1 : density === 'many' ? 5 : 3;
+      this.timer -= dt;
+      if (this.timer <= 0 && this.meteors.length < maxCount) {
+        this.spawn();
+        var mult = density === 'few' ? 1.55 : density === 'many' ? 0.58 : 1;
+        this.timer = rand(1.4, 4.2) * mult;
       }
+      var ms = this.meteors;
+      for (var i = ms.length - 1; i >= 0; i--) {
+        var m = ms[i];
+        m.age += dt;
+        m.x += m.vx * dt;
+        m.y += m.vy * dt;
+        if (
+          m.age >= m.life ||
+          m.y > this.H + 90 ||
+          m.x < -280 ||
+          m.x > this.W + 280
+        ) {
+          ms.splice(i, 1);
+        }
+      }
+    },
+    draw: function (ctx, t) {
+      var list = this.stars;
+      var i;
+      for (i = 0; i < list.length; i++) {
+        var s = list[i];
+        var tw = 0.5 + 0.5 * Math.sin(t * s.freq + s.phase);
+        var a = s.opacity * (0.35 + 0.65 * tw);
+        if (a < 0.02) continue;
+        ctx.globalAlpha = a;
+        ctx.drawImage(this.head, s.x - s.size, s.y - s.size, s.size * 2, s.size * 2);
+      }
+
+      var ms = this.meteors;
+      for (i = 0; i < ms.length; i++) {
+        var m = ms[i];
+        var p = m.age / m.life;
+        var fade = Math.min(1, p / 0.1) * Math.min(1, (1 - p) / 0.3);
+        if (fade <= 0.01) continue;
+        var sp = Math.sqrt(m.vx * m.vx + m.vy * m.vy) || 1;
+        var ux = m.vx / sp;
+        var uy = m.vy / sp;
+        var tx = m.x - ux * m.len;
+        var ty = m.y - uy * m.len;
+        var gr = ctx.createLinearGradient(m.x, m.y, tx, ty);
+        gr.addColorStop(0, col(m.bright ? 0.85 : 0.6));
+        gr.addColorStop(0.32, col(m.bright ? 0.3 : 0.2));
+        gr.addColorStop(1, col(0));
+        ctx.lineCap = 'round';
+        ctx.globalAlpha = fade * (m.bright ? 0.5 : 0.34);
+        ctx.lineWidth = m.size * 2.6;
+        ctx.strokeStyle = gr;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+        ctx.globalAlpha = fade;
+        ctx.lineWidth = m.size;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+        var hs = m.size * (m.bright ? 16 : 11);
+        ctx.globalAlpha = fade;
+        ctx.drawImage(
+          m.bright ? this.headBright : this.head,
+          m.x - hs / 2,
+          m.y - hs / 2,
+          hs,
+          hs
+        );
+      }
+      ctx.globalAlpha = 1;
     }
   };
 
@@ -1326,7 +1314,7 @@
     bubbles: bubblesFx,
     sparks: sparksFx,
     matrix: matrixFx,
-    aurora: auroraFx
+    meteor: meteorFx
   };
   var current = EFFECTS[type] || snowFx;
 
