@@ -110,6 +110,8 @@
         brandName: "AI projects",
         brandSub: "· Telegram",
         eyebrow: "Telegram Mini Apps",
+        'spbLabel': 'Saint Petersburg:',
+
         'dock.label': "Quick actions",
         'dock.home': "Home",
         'dock.random': "Random",
@@ -170,6 +172,8 @@
         brandName: "AI-проекты",
         brandSub: "· Telegram",
         eyebrow: "Telegram Mini Apps",
+        'spbLabel': 'Санкт-Петербург:',
+
         'dock.label': "Быстрые действия",
         'dock.home': "Главная",
         'dock.random': "Случайный",
@@ -230,6 +234,8 @@
         brandName: "AI 项目",
         brandSub: "· Telegram",
         eyebrow: "Telegram 小程序",
+        'spbLabel': '圣彼得堡:',
+
         'dock.label': "快捷操作",
         'dock.home': "首页",
         'dock.random': "随机",
@@ -290,6 +296,8 @@
         brandName: "Projets IA",
         brandSub: "· Telegram",
         eyebrow: "Mini Apps Telegram",
+        'spbLabel': 'Saint-Pétersbourg:',
+
         'dock.label': "Actions rapides",
         'dock.home': "Accueil",
         'dock.random': "Aléatoire",
@@ -350,6 +358,8 @@
         brandName: "AIプロジェクト",
         brandSub: "· Telegram",
         eyebrow: "Telegramミニアプリ",
+        'spbLabel': 'サンクトペテルブルク:',
+
         'dock.label': "クイック操作",
         'dock.home': "ホーム",
         'dock.random': "ランダム",
@@ -410,6 +420,8 @@
         brandName: "Proyectos IA",
         brandSub: "· Telegram",
         eyebrow: "Mini Apps de Telegram",
+        'spbLabel': 'San Petersburgo:',
+
         'dock.label': "Acciones rápidas",
         'dock.home': "Inicio",
         'dock.random': "Aleatorio",
@@ -470,6 +482,8 @@
         brandName: "Projetos de IA",
         brandSub: "· Telegram",
         eyebrow: "Mini Apps do Telegram",
+        'spbLabel': 'São Petersburgo:',
+
         'dock.label': "Ações rápidas",
         'dock.home': "Início",
         'dock.random': "Aleatório",
@@ -530,6 +544,8 @@
         brandName: "KI-Projekte",
         brandSub: "· Telegram",
         eyebrow: "Telegram Mini Apps",
+        'spbLabel': 'Sankt Petersburg:',
+
         'dock.label': "Schnellaktionen",
         'dock.home': "Start",
         'dock.random': "Zufällig",
@@ -590,6 +606,8 @@
         brandName: "Proyek AI",
         brandSub: "· Telegram",
         eyebrow: "Mini App Telegram",
+        'spbLabel': 'Saint Petersburg:',
+
         'dock.label': "Aksi cepat",
         'dock.home': "Beranda",
         'dock.random': "Acak",
@@ -650,6 +668,8 @@
         brandName: "AI projeleri",
         brandSub: "· Telegram",
         eyebrow: "Telegram Mini Apps",
+        'spbLabel': 'Saint Petersburg:',
+
         'dock.label': "Hızlı işlemler",
         'dock.home': "Ana sayfa",
         'dock.random': "Rastgele",
@@ -710,6 +730,8 @@
         brandName: "مشاريع الذكاء الاصطناعي",
         brandSub: "· Telegram",
         eyebrow: "تطبيقات تيليجرام المصغّرة",
+        'spbLabel': 'سانت بطرسبرغ:',
+
         'dock.label': "إجراءات سريعة",
         'dock.home': "الرئيسية",
         'dock.random': "عشوائي",
