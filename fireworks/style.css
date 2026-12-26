@@ -143,8 +143,8 @@ input:focus-visible {
 .loader-title {
   font-size: 18px;
   font-weight: 700;
-  letter-spacing: 0.36em;
-  text-indent: 0.36em;
+  letter-spacing: 0.04em;
+  text-indent: 0.04em;
   color: #f2f7ff;
 }
 
@@ -152,8 +152,8 @@ input:focus-visible {
   margin-top: 7px;
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.26em;
-  text-indent: 0.26em;
+  letter-spacing: 0.02em;
+  text-indent: 0.02em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -196,8 +196,6 @@ input:focus-visible {
   border-radius: 999px;
   background: var(--glass-strong);
   border: 1px solid var(--line);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.015em;
@@ -216,7 +214,7 @@ input:focus-visible {
   border-radius: 50%;
   background: var(--warm);
   box-shadow: 0 0 12px var(--warm);
-  animation: pulse 1.8s ease-in-out infinite;
+  animation: pulse 1.8s ease-in-out 2;
 }
 
 @keyframes pulse {
@@ -233,9 +231,9 @@ input:focus-visible {
 }
 
 #hud.is-idle #hud-bottom {
-  opacity: 0.14;
+  opacity: 0.48;
   transform: translateY(6px);
-  filter: saturate(0.85);
+
 }
 
 #hud.is-idle #hint {
@@ -252,8 +250,6 @@ input:focus-visible {
   background: var(--glass-strong);
   border: 1px solid var(--line);
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
 }
 
 .chips {
@@ -467,8 +463,6 @@ input:focus-visible {
   justify-content: center;
   padding: calc(18px + var(--safe-t)) 16px calc(18px + var(--safe-b));
   background: rgba(3, 6, 14, 0.66);
-  backdrop-filter: blur(9px);
-  -webkit-backdrop-filter: blur(9px);
   animation: fade-in 0.22s ease;
 }
 
@@ -668,6 +662,55 @@ input:focus-visible {
   }
 }
 
+/* Controls stay legible over both the sky and bright bursts. */
+:root {
+  --warm:#58a6ff; --ice:#79c0ff; --line:#3d444d; --muted:#adb6c1; --pill:7px;
+  --lang-bg:#161b22; --lang-menu-bg:#161b22; --lang-accent:#58a6ff; --lang-border:var(--line);
+  --lang-bg-open:#212830; --glass-strong:#0d1117f5;
+}
+.dock { width:min(960px,100%); border-radius:12px; box-shadow:0 6px 20px #0005; }
+#hint { border-radius:7px; margin-top:52px; }
+.hint-dot, .help-list li::before { box-shadow:none; }
+.chip, .action { background:#212830; border-color:var(--line); font-weight:600; }
+.chip { padding-inline:12px; }
+.chip-icon { filter:none; }
+.chip.is-active, .action.toggle.on {
+  color:#79c0ff; background:#122d49; border-color:#388bfd; box-shadow:none;
+}
+.chip.is-active .chip-icon { color:inherit; }
+.action.accent, .primary { background:#238636; color:white; box-shadow:none; }
+.action.accent.is-running { background:#b62324; box-shadow:none; }
+.action.toggle.on::before { box-shadow:none; }
+.sheet {
+  background:#0d1117; border:1px solid var(--line); border-radius:12px;
+  padding:0 18px 18px; overscroll-behavior:contain; max-height:90dvh;
+}
+.sheet h2 {
+  margin:0 -18px 16px; padding:17px 18px; padding-inline-end:60px; font-size:16px;
+  font-weight:600; letter-spacing:normal; background:#161b22; border-bottom:1px solid var(--line);
+}
+.sheet-close { width:40px; height:40px; border:none; background:none; border-radius:6px; top:7px; }
+.sheet-close:hover { background:#30363d; }
+.primary { border-radius:7px; font-size:14px; font-weight:600; }
+#word-input { background:#010409; border-radius:7px; height:46px; letter-spacing:normal; }
+#word-input:focus { border-color:var(--warm); box-shadow:0 0 0 2px #388bfd44; }
+button:focus-visible { outline:2px solid var(--warm); outline-offset:-2px; }
+@media (min-height:481px) {
+  .dock { gap: 10px; padding: 9px; }
+  .actions { border-top: 1px solid var(--line); padding-top: 9px; }
+  .action:not(.icon) { flex: 1 1 0; max-width: 165px; padding: 0 4px; white-space: normal; overflow-wrap: anywhere; }
+}
+@media (max-width:600px), (max-height:480px) {
+  .action.toggle { flex: 0 0 var(--ctrl); padding: 0; position: relative; }
+  .action.toggle span { display: none; }
+  .action.toggle .action-icon { display: block; width: 20px; height: 20px; }
+  .action.toggle.on::before { position: absolute; top: 5px; inset-inline-end: 4px; }
+  .action:not(.toggle) .action-icon { display: none; }
+}
+@media (max-width:359px) {
+  .actions { gap: 3px; }
+  .action:not(.icon) { font-size: 11px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .loader-line,
   .loader-spark,

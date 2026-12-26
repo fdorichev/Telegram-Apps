@@ -88,7 +88,7 @@
   var rgb = [235, 242, 255];
   var type = normalizeType(read(KEY_FX, 'snow'));
   var density = normalizeDensity(read(KEY_DENSITY, 'mid'));
-  var enabled = read(KEY_ON, reduced ? 'off' : 'on') === 'on';
+  var enabled = read(KEY_ON, 'off') === 'on';
   var width = 0;
   var height = 0;
   var dpr = 1;
@@ -1360,7 +1360,7 @@
   function resize() {
     width = window.innerWidth || document.documentElement.clientWidth || 1;
     height = window.innerHeight || document.documentElement.clientHeight || 1;
-    dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     canvas.width = Math.max(1, Math.round(width * dpr));
     canvas.height = Math.max(1, Math.round(height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1370,6 +1370,11 @@
   function frame(ts) {
     raf = 0;
     if (!enabled) return;
+    // Keep physics time-based while limiting decorative redraws to ~30 fps.
+    if (last && ts - last < 32) {
+      raf = window.requestAnimationFrame(frame);
+      return;
+    }
     var dt = last ? Math.min(0.06, (ts - last) / 1000) : 0.016;
     last = ts;
     time += dt;
@@ -1382,7 +1387,7 @@
   }
 
   function start() {
-    if (raf || reduced || !enabled || !document.body || document.hidden) return;
+    if (raf || reduced || document.documentElement.dataset.anim === "off" || !enabled || !document.body || document.hidden) return;
     last = 0;
     raf = window.requestAnimationFrame(frame);
   }
@@ -1459,6 +1464,11 @@
       start();
     }
   });
+
+  new MutationObserver(function () {
+    if (document.documentElement.dataset.anim === 'off') stop();
+    else start();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-anim'] });
 
   function init() {
     if (!document.body) {

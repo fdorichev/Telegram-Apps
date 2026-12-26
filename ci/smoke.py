@@ -53,6 +53,23 @@ with sync_playwright() as p:
 
     # ---------- Хаб ----------
     page.goto(BASE + '/?lang=ru', wait_until='networkidle')
+    page.keyboard.press('/')
+    check('хаб: быстрый поиск', page.evaluate("document.activeElement.id === 'find'"))
+    page.fill('#find', 'audio')
+    check('хаб: поиск по метке', page.locator('.card:visible').count() == 1
+          and page.is_visible('.salute'))
+    page.fill('#find', 'xyz404')
+    check('хаб: пустая выдача', page.is_visible('#no-results'))
+    page.click('#dock-home')
+    page.click('[data-star="scam"]')
+    page.reload(wait_until='networkidle')
+    check('хаб: избранное сохраняется и отображается первым', page.evaluate("""() =>
+        document.querySelector('.scam.starred')?.offsetTop < document.querySelector('.portal').offsetTop
+    """))
+    page.click('#dock-settings')
+    check('хаб: фон по умолчанию отключён', page.get_attribute('#sw-fx', 'aria-checked') == 'false')
+    page.click('#sw-fx')
+    page.keyboard.press('Escape')
     page.wait_for_timeout(900)
     hub = page.evaluate("""() => {
         let painted = false;

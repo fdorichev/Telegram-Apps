@@ -120,7 +120,10 @@ for zip_rel, app_files in STANDALONE.items():
     dist_bad += check_zip(zip_rel, expected)
 
 # 3b. весь сайт одним архивом: пути как на сайте
-assets = sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'assets').iterdir() if p.is_file())
+assets = sorted(
+    str(p.relative_to(ROOT)) for p in (ROOT / 'assets').iterdir()
+    if p.is_file() and p.name != '.DS_Store'
+)
 site_files = (['index.html', '.nojekyll', 'README.md'] + assets
               + ['portal-cube/index.html', 'portal-cube/gallery.js',
                  'fireworks/index.html', 'fireworks/style.css', 'fireworks/app.js'])
