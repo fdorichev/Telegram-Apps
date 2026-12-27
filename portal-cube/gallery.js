@@ -5358,6 +5358,9 @@ void main() {
         const t0=performance.now();
         do{this.buildStep()}while(!this.world&&performance.now()-t0<6);
         if(!this.world)return;
+        // Built on screen: compile shaders in the background so the very
+        // first visible frame does not stall on shader compilation.
+        precompile(this);
       }
       this.world.update(S,V);
       let $=G?0:ne?.62:0;
@@ -5584,8 +5587,12 @@ void main() {
     // Assemble the cheap worlds first (Neon City ~58ms, Aurora ~195ms,
     // Ocean ~348ms): a second face is ready almost immediately and the
     // heaviest slice lands last, when most of the scene is already warm.
+    // A face the user is looking at jumps the whole queue: a black unbuilt
+    // face on screen is worse than a cheap hidden world arriving later.
     const rank = {'NEON CITY':0, 'AURORA':1, 'OCEAN':2, 'CANYON':3};
-    const portal = Jn.filter(p => !p.world).sort((a,b) => rank[a.name]-rank[b.name])[0];
+    const visibleUnbuilt = Jn.filter(p => !p.world && p.visible);
+    const pool = visibleUnbuilt.length ? visibleUnbuilt : Jn.filter(p => !p.world);
+    const portal = pool.sort((a,b) => rank[a.name]-rank[b.name])[0];
     if (!portal) return;
     // Build chunks are heavy (a procedural texture is one chunk), so they
     // must never interrupt the fly-in or a focus camera move. Run them
@@ -5603,7 +5610,10 @@ void main() {
     if (portal.world) precompile(portal);
     // Space the chunks out: one heavy slice every ~0.2s keeps the gentle
     // idle bob from stuttering while the remaining worlds assemble.
-    setTimeout(scheduleWarmup, 200);
+    // While the user faces an unbuilt (black) face, drop the spacing:
+    // the face fills in ~1s instead of ~10s+ (Ocean is ~58 slices), and
+    // every slice still fits the per-frame budget.
+    setTimeout(scheduleWarmup, Jn.some(p => p.visible && !p.world) ? 32 : 200);
   }
   function scheduleWarmup() {
     if (warming || Jn.every(p => p.world)) return;
