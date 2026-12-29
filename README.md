@@ -1,123 +1,131 @@
-# Telegram Apps — Портал Куб, Салютница и Анти Скам
+---
+title: "Telegram Apps"
+type: project
+status: active
+updated: 2026-12-29
+summary: "Static hub and deployment bundle for the Portal Cube, Salute-Telegram, and Anti-Scam Telegram Mini Apps."
+---
 
-Готовые файлы для деплоя двух Telegram Mini Apps и карточки бота-модератора (статический сайт, без сборки и внешних зависимостей, кроме `telegram-web-app.js` с `telegram.org`).
+# Telegram Apps — Portal Cube, Salute-Telegram, and Anti-Scam
 
-| # | Приложение | Папка | Отдельный архив | Размер |
+Ready-to-deploy files for two Telegram Mini Apps and a moderator bot card (static site, no build and no external dependencies except `telegram-web-app.js` from `telegram.org`).
+
+| # | App | Folder | Standalone archive | Size |
 | --- | --- | --- | --- | --- |
-| 01 | **Портал Куб** — неевклидова 3D-галерея (Canyon, Ocean, Neon City, Aurora) | `portal-cube/` | `dist/portal-cube.zip` | `index.html` + `gallery.js` (~0,9 МБ) |
-| 02 | **Салютница** — зимний салют, 12 залпов, слово из искр (в т.ч. знаки пунктуации и арабский), звук | `fireworks/` | `dist/fireworks.zip` | `index.html` + `style.css` + `app.js` (~650 КБ) |
-| 03 | **Анти Скам** — карточка → шторка с описанием → Telegram-бот [`@RedPythonPandaBot`](https://t.me/RedPythonPandaBot) для проверки сообщений в группах и каналах | — (внешний бот) | в `dist/telegram-apps-site.zip` | карточка и шторка в `index.html`, ключи `hub.scam.*` в `assets/i18n.js` |
-| — | **Хаб** — стартовая страница с карточками приложений, верхней навигацией и шторкой настроек | `index.html` | в `dist/telegram-apps-site.zip` | `index.html` + `assets/i18n.js`, `assets/i18n.css`, `assets/snow.js`, `assets/qr.js` |
+| 01 | **Portal Cube** — non-Euclidean 3D gallery (Canyon, Ocean, Neon City, Aurora) | `portal-cube/` | `dist/portal-cube.zip` | `index.html` + `gallery.js` (~0.9 MB) |
+| 02 | **Salute-Telegram** — winter fireworks, 12 salvos, word made of sparks (including punctuation marks and Arabic), sound | `fireworks/` | `dist/fireworks.zip` | `index.html` + `style.css` + `app.js` (~650 KB) |
+| 03 | **Anti-Scam** — card → sheet with description → Telegram bot [`@RedPythonPandaBot`](https://t.me/RedPythonPandaBot) for checking messages in groups and channels | — (external bot) | in `dist/telegram-apps-site.zip` | card and sheet in `index.html`, keys `hub.scam.*` in `assets/i18n.js` |
+| — | **Hub** — start page with app cards, top navigation, and settings sheet | `index.html` | in `dist/telegram-apps-site.zip` | `index.html` + `assets/i18n.js`, `assets/i18n.css`, `assets/snow.js`, `assets/qr.js` |
 
-## Хаб (`index.html`)
+## Hub (`index.html`)
 
-Стартовая страница, которую можно зарегистрировать в BotFather как главное Mini App. Всё работает и в Telegram, и в обычном браузере.
+The start page that can be registered in BotFather as the main Mini App. Everything works both in Telegram and in a regular browser.
 
-**Внешний вид и настройки**
-- 6 вариантов темы: **OLED (истинно-чёрная, `#000000`)**, чёрная (`#0a0a0c`), тёмно-синяя (по умолчанию), белая, бежевая и **Авто** (следует за системной). Тема через `html[data-theme=...]` с CSS-переменными; запоминается в `localStorage` (`hub.theme`) и восстанавливается до первой отрисовки (без мигания).
-- Верхняя панель с 4 утилитами: **Главная**, **Случайный** (открывает случайную карточку), **Настройки**, **О проекте**.
-- Часы Санкт-Петербурга (UTC+3) в шапке, обновляются раз в минуту.
-- Шторка настроек (открывается по кнопке «Настройки» или `window.__hub.openSettings()`):
-  - тема (5 вариантов + «Авто»),
-  - фоновый эффект: **снежинки, звёздная пыль, пузырьки, искры, цифровой дождь, метеоры** — вкл/выкл (`hub.snow`) + выбор (`hub.fx`) + плотность мало/средне/много (`hub.snowDensity`),
-  - анимации хаба, включая фон, вкл/выкл (`hub.anim`),
-  - сетка: авто (2 колонки от 780 px, 1 колонка на узких экранах) / 1 колонка (`hub.grid`),
-  - язык (11 языков, общий с подпроектами).
-- Фоновые эффекты по умолчанию отключены и доступны только на хабе (`assets/snow.js`, canvas, `window.__hubFx` API: `setEnabled` / `setType` / `setDensity` / `refresh`, алиас `window.__hubSnow`; pause на скрытой вкладке, `prefers-reduced-motion`, до 30 кадров/с, лимит DPR 1.25). В подпроектах фоновых эффектов нет. Сохранённый старый выбор «aurora» автоматически переводится на «метеоры».
-- Шторка «О проекте»: контакты + **QR-код** текущего адреса хаба (генератор без зависимостей в `assets/qr.js`, байтовый режим, ECL L, версии 1–9, UTF-8) и кнопка «Скопировать ссылку» с честным фидбеком (при отказе clipboard пробует `execCommand`, затем сообщает об ошибке).
-- Карточная сетка: 2 колонки от 780 px, 1 колонка на узких экранах; в настройках можно зафиксировать 1 колонку.
+**Appearance and settings**
+- 6 theme options: **OLED (true black, `#000000`)**, black (`#0a0a0c`), dark blue (default), white, beige, and **Auto** (follows the system). Theme via `html[data-theme=...]` with CSS variables; saved in `localStorage` (`hub.theme`) and restored before the first paint (no flash).
+- Top bar with 4 utilities: **Home**, **Random** (opens a random card), **Settings**, **About**.
+- St. Petersburg time (UTC+3) in the header, updated once a minute.
+- Settings sheet (opened by the “Settings” button or `window.__hub.openSettings()`):
+  - theme (5 options + “Auto”),
+  - background effect: **snowflakes, stardust, bubbles, sparks, digital rain, meteors** — on/off (`hub.snow`) + choice (`hub.fx`) + density low/medium/high (`hub.snowDensity`),
+  - hub animations, including the background, on/off (`hub.anim`),
+  - grid: auto (2 columns from 780 px, 1 column on narrow screens) / 1 column (`hub.grid`),
+  - language (11 languages, shared with the subprojects).
+- Background effects are disabled by default and available only on the hub (`assets/snow.js`, canvas, `window.__hubFx` API: `setEnabled` / `setType` / `setDensity` / `refresh`, alias `window.__hubSnow`; pause on hidden tab, `prefers-reduced-motion`, up to 30 fps, DPR limit 1.25). Subprojects have no background effects. A saved old “aurora” selection is automatically converted to “meteors”.
+- “About” sheet: contacts + **QR code** of the current hub address (dependency-free generator in `assets/qr.js`, byte mode, ECL L, versions 1–9, UTF-8) and a “Copy link” button with honest feedback (if clipboard is denied, it tries `execCommand`, then reports an error).
+- Card grid: 2 columns from 780 px, 1 column on narrow screens; in settings you can lock it to 1 column.
 
-Все настройки хранятся в `localStorage` и общие для хаба и обоих приложений (язык).
+All settings are stored in `localStorage` and shared between the hub and both apps (language).
 
-Поиск по названию, описанию и меткам открывается клавишей `/`. Звёздочка поднимает проект в начало списка и сохраняет выбор в `hub.favorite.*` на устройстве. Кнопка «Код» открывает репозиторий.
+Search by name, description, and tags opens with the `/` key. A star moves a project to the top of the list and saves the choice in `hub.favorite.*` on the device. The “Code” button opens the repository.
 
-**Карточки приложений**
-- Портал Куб → `./portal-cube/` (WebGL · 3D)
-- Салютница → `./fireworks/` (Sound · Canvas)
-- Анти Скам → шторка с описанием → [`https://t.me/RedPythonPandaBot`](https://t.me/RedPythonPandaBot) (Telegram · Bot). Карточка-кнопка не имеет `data-app`, поэтому кнопка «Случайный» её не открывает.
-- «Скоро» → четвёртая карточка-заглушка, сетка 2×2.
+**App cards**
+- Portal Cube → `./portal-cube/` (WebGL · 3D)
+- Salute-Telegram → `./fireworks/` (Sound · Canvas)
+- Anti-Scam → sheet with description → [`https://t.me/RedPythonPandaBot`](https://t.me/RedPythonPandaBot) (Telegram · Bot). The button card has no `data-app`, so the “Random” button does not open it.
+- “Coming soon” → a fourth placeholder card, 2×2 grid.
 
-Дополнительно:
-- `assets/portal-cube.svg`, `assets/fireworks.svg` — иконки для карточек/аватаров;
-- `assets/portal-cube-512.png`, `assets/fireworks-512.png` — иконки 512×512 для профиля бота в BotFather;
-- `assets/i18n.js`, `assets/i18n.css`, `assets/nav.js` — общий переключатель языков (English, Русский, 中文, Français, 日本語, Español, Português, Deutsch, Bahasa Indonesia, Türkçe, العربية; по умолчанию **English**) и браузерная кнопка «Назад в меню». Подпроекты подключают их через `../assets/…`, поэтому при отдельном деплое сохраняй структуру, где `assets/` лежит на уровень выше папки приложения (или деплой весь сайт целиком).
-- **Автоопределение языка** при первом входе: `?lang=xx` в URL → сохранённый выбор → язык Telegram (`language_code`) / язык браузера → English.
-- **RTL (Arabic)**: при выборе арабского весь интерфейс зеркалится (`dir="rtl"`).
-- `dist/telegram-apps-site.zip` — весь сайт (хаб + оба приложения + иконки) одним архивом.
+Additionally:
+- `assets/portal-cube.svg`, `assets/fireworks.svg` — icons for cards/avatars;
+- `assets/portal-cube-512.png`, `assets/fireworks-512.png` — 512×512 icons for the bot profile in BotFather;
+- `assets/i18n.js`, `assets/i18n.css`, `assets/nav.js` — shared language switcher (`English`, `Русский`, `中文`, `Français`, `日本語`, `Español`, `Português`, `Deutsch`, `Bahasa Indonesia`, `Türkçe`, `العربية`; default **English**) and browser “Back to menu” button. Subprojects include them via `../assets/…`, so for a standalone deployment keep a structure where `assets/` is one level above the app folder (or deploy the entire site).
+- **Automatic language detection** on first visit: `?lang=xx` in the URL → saved selection → Telegram language (`language_code`) / browser language → English.
+- **RTL (Arabic)**: when Arabic is selected, the entire interface is mirrored (`dir="rtl"`).
+- `dist/telegram-apps-site.zip` — the entire site (hub + both apps + icons) in one archive.
 
-## Салютница (`fireworks/`) —новое в этой версии
+## Salute-Telegram (`fireworks/`) — new in this version
 
-- **Знаки пунктуации в «Слове»**: now accepts letters, digits, spaces *and* punctuation (`? ! $ / : , .` and more), up to 16 characters. Validation regex updated to `/^[\p{L}\p{N}\p{P}\p{S} ]+$/u` with new fallback messages.
-- Арабские слова (например `سلام`) рендерятся в небе целиком через RTL-путь (`window.__salute.word('سلام')`).
-- Дефолт placeholder слова: `HAPPY NEW YEAR!` (и локализованные варианты).
+- **Punctuation in “Word”**: now accepts letters, digits, spaces *and* punctuation (`? ! $ / : , .` and more), up to 16 characters. Validation regex updated to `/^[\p{L}\p{N}\p{P}\p{S} ]+$/u` with new fallback messages.
+- Arabic words (for example `سلام`) are rendered in the sky in full via the RTL path (`window.__salute.word('سلام')`).
+- Default word placeholder: `HAPPY NEW YEAR!` (and localized variants).
 
-## Вариант A. Один сайт (хаб + оба приложения)
+## Option A. Single site (hub + both apps)
 
-Задеплой содержимое папки `Telegram_Apps` целиком на любой HTTPS-хостинг статики (GitHub Pages, Cloudflare Pages, Vercel, свой nginx).
+Deploy the contents of the `telegram-apps` folder as a whole to any static HTTPS hosting (GitHub Pages, Cloudflare Pages, Vercel, your own nginx).
 
 ### GitHub Pages
 
-1. Создай репозиторий, например `Telegram-Apps`.
-2. Загрузи в ветку `main`: `index.html`, `.nojekyll`, `portal-cube/`, `fireworks/`, `assets/` (папку `dist/` можно не загружать).
+1. Create a repository, for example `Telegram-Apps`.
+2. Upload to the `main` branch: `index.html`, `.nojekyll`, `portal-cube/`, `fireworks/`, `assets/` (the `dist/` folder can be skipped).
 3. Settings → Pages → Source: `Deploy from a branch`, Branch: `main`, folder: `/ (root)`.
-4. Через 1–2 минуты будут доступны:
-   - хаб: `https://<username>.github.io/Telegram-Apps/`
-   - Портал Куб: `https://<username>.github.io/Telegram-Apps/portal-cube/`
-   - Салютница: `https://<username>.github.io/Telegram-Apps/fireworks/`
+4. After 1–2 minutes, these will be available:
+   - hub: `https://<username>.github.io/Telegram-Apps/`
+   - Portal Cube: `https://<username>.github.io/Telegram-Apps/portal-cube/`
+   - Salute-Telegram: `https://<username>.github.io/Telegram-Apps/fireworks/`
 
-> Все пути внутри приложений относительные (`./gallery.js`, `./app.js`, `./style.css`), поэтому они работают и в корне домена, и в подпапке. Карточные ссылки в хабе и ссылки на бандлы содержат `?v=` для сброса кэша в Telegram; версия — это `sha1(файла)[:10]`, а не ручной счётчик (в standalone-репозитории куба так же).
+> All paths inside the apps are relative (`./gallery.js`, `./app.js`, `./style.css`), so they work both at the domain root and in a subfolder. Card links in the hub and bundle links include `?v=` to bust the cache in Telegram; the version is `sha1(file)[:10]`, not a manual counter (same in the standalone cube repository).
 
-## Вариант B. Раздельные деплои
+## Option B. Separate deployments
 
-Каждое приложение уже опубликовано отдельно:
+Each app is already published separately:
 
-- Портал Куб: <https://fdorichev.github.io/Portal-Cube-Telegram/> (тот же движок, что в `portal-cube/`; отличаются только i18n-обёртка и поведение BackButton: в хабе кнопка видна всегда и вне фокуса ведёт в меню, в standalone — только в фокусе и снимает фокус)
-- Салютница: <https://fdorichev.github.io/Salute-Telegram/> (файлы совпадают с `fireworks/`, M4)
+- Portal Cube: <https://fdorichev.github.io/Portal-Cube-Telegram/> (the same engine as in `portal-cube/`; only the i18n wrapper and BackButton behavior differ: in the hub the button is always visible and outside focus leads to the menu, in standalone it is shown only in focus and clears focus)
+- Salute-Telegram: <https://fdorichev.github.io/Salute-Telegram/> (files match `fireworks/`, M4)
 
-Для нового хостинга просто распакуй `dist/portal-cube.zip` или `dist/fireworks.zip` в корень сайта — внутри лежат `index.html`, бандл и папка `assets/` с общим переключателем языков и навигацией (нужны, потому что приложение обращается к ним как `../assets/…`).
+For a new hosting, simply unpack `dist/portal-cube.zip` or `dist/fireworks.zip` into the site root — inside are `index.html`, the bundle, and the `assets/` folder with the shared language switcher and navigation (needed because the app references them as `../assets/…`).
 
-## Подключение в Telegram
+## Connecting in Telegram
 
-Telegram Mini App — это обычная HTTPS-страница. Регистрация делается через [@BotFather](https://t.me/BotFather):
+A Telegram Mini App is a regular HTTPS page. Registration is done via [@BotFather](https://t.me/BotFather):
 
-1. Создай бота: `/newbot` (или используй существующего, например `@fdorichev_github_bot`).
-2. `/mybots` → выбери бота → **Bot Settings** → **Configure Mini App** → **Enable Mini App** → укажи URL хаба:
+1. Create a bot: `/newbot` (or use an existing one, for example `@fdorichev_github_bot`).
+2. `/mybots` → select the bot → **Bot Settings** → **Configure Mini App** → **Enable Mini App** → specify the hub URL:
    `https://fdorichev.github.io/Telegram-Apps/`
-3. Для «главного» приложения в профиле бота и кнопки **Launch app**: **Configure Mini App** → **Main Mini App** (или `/myapps` в BotFather).
-4. Кнопка меню в чате: `/setmenubutton` → URL хаба и текст кнопки, например «Мои проекты».
-5. Проверка:
-   - главное приложение: `https://t.me/fdorichev_github_bot/telegram-apps` или `https://t.me/fdorichev_github_bot?startapp`
-   - кнопка меню / прямая ссылка: открой чат с ботом и нажми кнопку меню.
+3. For the “main” app in the bot profile and the **Launch app** button: **Configure Mini App** → **Main Mini App** (or `/myapps` in BotFather).
+4. Chat menu button: `/setmenubutton` → hub URL and button text, for example “My projects”.
+5. Verification:
+   - main app: `https://t.me/fdorichev_github_bot/telegram-apps` or `https://t.me/fdorichev_github_bot?startapp`
+   - menu button / direct link: open the chat with the bot and click the menu button.
 
-Если оба приложения на одном сайте — зарегистрируй два Mini App на разных URL (`.../portal-cube/` и `.../fireworks/`). Хаб `.../` можно указать как третий Mini App или как кнопку меню.
+If both apps are on the same site — register two Mini Apps at different URLs (`.../portal-cube/` and `.../fireworks/`). The hub `.../` can be specified as a third Mini App or as the menu button.
 
-## Как добавить новый проект в меню
+## How to add a new project to the menu
 
-1. Положи файлы проекта в подпапку, например `my-project/` (внутри `index.html` и бандл, пути относительные).
-2. В `index.html` (хаб) скопируй блок `<a class="card ...">…</a>` внутри `<section class="grid">`:
-   - поменяй класс (`portal` / `salute` или добавь свой оттенок),
-   - текст, теги, SVG-иконку и `href="./my-project/"`; добавляй к ссылке `?v=…`, чтобы Telegram не показывал старую закэшированную версию,
-   - для новой строки перевода добавь ключи во все 11 языков в `assets/i18n.js` и пометь элементы атрибутом `data-i18n`.
-3. Запушь в `main` репозитория `Telegram-Apps` — GitHub Pages обновится автоматически, карточка появится в меню бота.
+1. Put the project files into a subfolder, for example `my-project/` (with `index.html` and the bundle inside, paths relative).
+2. In `index.html` (hub), copy the block `<a class="card ...">…</a>` inside `<section class="grid">`:
+   - change the class (`portal` / `salute` or add your own tint),
+   - text, tags, SVG icon, and `href="./my-project/"`; add `?v=…` to the link so Telegram does not show an old cached version,
+   - for a new translation line, add keys to all 11 languages in `assets/i18n.js` and mark the elements with the `data-i18n` attribute.
+3. Push to `main` of the `Telegram-Apps` repository — GitHub Pages updates automatically, and the card appears in the bot menu.
 
-## Проверено локально
+## Verified locally
 
-- `index.html` (хаб): 5 тем + «Авто» переключаются, шторка настроек открывается/закрывается (кнопка закрытия, backdrop, Escape), Tab-ловушка держит фокус внутри открытой шторки, переключатели темы/эффектов/плотности/анимаций/сетки работают, все 6 эффектов рисуются на тёмной и светлой темах (canvas `display: block`, draw calls без ошибок), миграция `hub.fx=aurora → meteor` работает, dock random переходит на одно из приложений, нет ошибок консоли/404/горизонтального overflow (mobile 320/390/360 и desktop 1280×800), RTL (арабский) не ломает вёрстку.
-- QR-код в шторке «О проекте»: декодируется независимым декодером (zxing-cpp) на всех версиях 1–9, границы ёмкости и UTF-8 (кириллица, эмодзи) проверены; копирование ссылки даёт честный фидбек при отказе.
-- Карточка «Анти Скам»: открывает шторку с описанием (без перехода), ссылка ведёт на `https://t.me/RedPythonPandaBot` с `target="_blank" rel="noopener"`, Tab-ловушка и ESC работают, «Случайный» карточку не выбирает, сетка 2×2 ровная на 320/390/1280, RTL не ломает вёрстку, все 11 языков без сырых ключей.
-- **Доступность (a11y)**: axe-core по всем трём страницам — 0 нарушений (контраст всех 5 тем ≥ 4,5:1 для текста: бежевая `--muted/--ice` и белая `--ice` затемнены; тумблеры, меню языка и поле слова имеют доступные имена; кольца фокуса `:focus-visible` на всех интерактивных элементах; шапки и UI подпроектов обёрнуты в `<main>`); модалки Салютницы держат фокус внутри. В обычном браузере разрешён пользовательский зум (WCAG 1.4.4), в Telegram WebView зум остаётся заблокированным (конвенция Mini Apps).
-- Известное ограничение: вращение Портала Куба — только жестами/мышью (клавиатурный орбит не подключён).
-- `localStorage`-персистентность: тема, эффект, плотность и язык сохраняются после перезагрузки; мусорные значения безопасно падают в дефолты; переполнение хранилища не ломает настройки.
-- `portal-cube/`: сцена загружается, WebGL-ошибок нет, `window.__portalBooted === true`; в Telegram показывается только нативная кнопка «Назад», в обычном браузере — «Back to menu». Весь интерфейс (включая названия порталов и ошибки) переключается между 11 языками, Arabic — с `dir="rtl"`. Общий бюджет сборки миров — 4 мс на кадр для всех видимых несобранных граней, idle-слайс ≤4 мс; при принудительном таймауте `requestIdleCallback` без видимой чёрной грани сборка откладывается, а с ней — делается ровно один шаг. Компиляция шейдеров: `compileAsync` при `KHR_parallel_shader_compile`, иначе синхронный `compile()` до первого видимого кадра. BackButton работает и во время анимации фокуса, и при открытой справке (сначала закрывает её); переключение портала внутри фокуса сохраняет исходный ракурс орбиты, а тач-драг в фокусе осматривает мир с порогом 6 px.
-- `fireworks/`: ошибок консоли/404 нет, лоадер завершается, HUD и 13 чипов на месте, `lowPower` на мобильном UA; слово `2027!?/:,.` принимается (submit закрывает модалку, cursor растёт), арабское слово `سلام` через `__salute.word()` рендерится (RTL-путь); тексты, подсказки, модалки, ошибки ввода слова и финальная надпись переключаются между 11 языками.
-- `dir="rtl"` (Arabic): нулевой горизонтальный скролл, зеркальные элементы управления.
-- Архивы `dist/*.zip` распаковываются в рабочую статику (проверено локальным сервером).
+- `index.html` (hub): 5 themes + “Auto” switch, settings sheet opens/closes (close button, backdrop, Escape), Tab trap keeps focus inside the open sheet, theme/effect/density/animation/grid toggles work, all 6 effects render on dark and light themes (canvas `display: block`, draw calls without errors), `hub.fx=aurora → meteor` migration works, dock random navigates to one of the apps, no console errors/404/horizontal overflow (mobile 320/390/360 and desktop 1280×800), RTL (Arabic) does not break the layout.
+- QR code in the “About” sheet: decoded by an independent decoder (zxing-cpp) across all versions 1–9, capacity boundaries and UTF-8 (Cyrillic, emoji) verified; copying the link gives honest feedback when denied.
+- “Anti-Scam” card: opens the description sheet (without navigation), the link leads to `https://t.me/RedPythonPandaBot` with `target="_blank" rel="noopener"`, Tab trap and ESC work, “Random” does not select the card, the 2×2 grid is even at 320/390/1280, RTL does not break the layout, all 11 languages have no raw keys.
+- **Accessibility (a11y)**: axe-core across all three pages — 0 violations (contrast of all 5 themes ≥ 4.5:1 for text: beige `--muted/--ice` and white `--ice` darkened; toggles, language menu, and word field have accessible names; `:focus-visible` focus rings on all interactive elements; headers and UI of subprojects wrapped in `<main>`); Salute-Telegram modals keep focus inside. In a regular browser, user zoom is allowed (WCAG 1.4.4); in Telegram WebView zoom remains blocked (Mini Apps convention).
+- Known limitation: rotating Portal Cube is only via gestures/mouse (keyboard orbit is not connected).
+- `localStorage` persistence: theme, effect, density, and language are saved after reload; garbage values safely fall back to defaults; storage overflow does not break settings.
+- `portal-cube/`: the scene loads, no WebGL errors, `window.__portalBooted === true`; in Telegram only the native “Back” button is shown, in a regular browser — “Back to menu”. The entire interface (including portal names and errors) switches between 11 languages, Arabic — with `dir="rtl"`. Shared world build budget is 4 ms per frame for all visible unresolved faces, idle slice ≤4 ms; on a forced `requestIdleCallback` timeout without a visible black face, the build is deferred, and with it exactly one step is done. Shader compilation: `compileAsync` with `KHR_parallel_shader_compile`, otherwise synchronous `compile()` before the first visible frame. BackButton works both during the focus animation and when help is open (closes it first); switching the portal inside focus preserves the original orbit angle, and touch drag in focus explores the world with a 6 px threshold.
+- `fireworks/`: no console errors/404, loader completes, HUD and 13 chips in place, `lowPower` on mobile UA; the word `2027!?/:.` is accepted (submit closes the modal, cursor grows), the Arabic word `سلام` via `__salute.word()` renders (RTL path); texts, hints, modals, word input errors, and the final caption switch between 11 languages.
+- `dir="rtl"` (Arabic): zero horizontal scroll, mirrored controls.
+- `dist/*.zip` archives unpack into working static files (verified with a local server).
 
 ## CI
 
-На каждый пуш в `main` и на PR автоматически запускаются проверки (`.github/workflows/ci.yml`):
+On every push to `main` and on PRs, checks run automatically (`.github/workflows/ci.yml`):
 
-- **Static checks** (`ci/checks.py`) — целостность `?v=`-хешей (карточки хаба всегда указывают на актуальные версии файлов), синтаксис всех бандлов и inline-скриптов (`node --check`) и свежесть `dist/*.zip` (содержимое архивов должно совпадать с текущим деревом — если забыл пересобрать, CI станет красным).
-- **Browser smoke** (`ci/smoke.py`) — Playwright сам поднимает сайт и прогоняет хаб, Портал Куб и Салютницу: карточки и эффекты, шторки, загрузка 3D-сцен, чистая консоль.
+- **Static checks** (`ci/checks.py`) — integrity of `?v=` hashes (hub cards always point to current file versions), syntax of all bundles and inline scripts (`node --check`), and freshness of `dist/*.zip` (archive contents must match the current tree — if you forgot to rebuild, CI turns red).
+- **Browser smoke** (`ci/smoke.py`) — Playwright starts the site itself and runs through the hub, Portal Cube, and Salute-Telegram: cards and effects, sheets, 3D scene loading, clean console.
 
-Standalone-репозиторий куба (`fdorichev/Portal-Cube-Telegram`) ведётся отдельно: движок синхронизируется с `portal-cube/gallery.js` (отличия — только i18n-блоки и BackButton), а `?v=` там тоже равен `sha1(gallery.js)[:10]`.
+The standalone cube repository (`fdorichev/Portal-Cube-Telegram`) is maintained separately: the engine is synced with `portal-cube/gallery.js` (the differences are only the i18n blocks and BackButton), and `?v=` there also equals `sha1(gallery.js)[:10]`.
