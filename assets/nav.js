@@ -1,9 +1,9 @@
 (function () {
   'use strict';
 
-  var tg = window.Telegram && window.Telegram.WebApp;
-  var inTelegram = !!(tg && tg.platform && tg.platform !== 'unknown');
-  var hasNativeBack = false;
+  const tg = window.Telegram && window.Telegram.WebApp;
+  const inTelegram = !!(tg && tg.platform && tg.platform !== 'unknown');
+  let hasNativeBack = false;
   try {
     hasNativeBack = inTelegram && !!tg.BackButton &&
       (typeof tg.isVersionAtLeast !== 'function' || tg.isVersionAtLeast('6.1'));
@@ -16,12 +16,12 @@
   document.documentElement.classList.add('tg-browser-back-on');
 
   function label() {
-    var T = window.TGI18N && window.TGI18N.T;
+    const T = window.TGI18N && window.TGI18N.T;
     return T ? T('common.backToMenu') : 'Back to menu';
   }
 
   function syncLabel() {
-    var text = label();
+    const text = label();
     link.setAttribute('aria-label', text);
     link.title = text;
     if (textSpan) textSpan.textContent = text;
@@ -38,11 +38,11 @@
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     } catch (err) {
       try {
-        var ev = document.createEvent('KeyboardEvent');
+        const ev = document.createEvent('KeyboardEvent');
         ev.initKeyboardEvent('keydown', true, true, window, 'Escape', 0);
         document.dispatchEvent(ev);
       } catch (e2) {
-        var fallback = document.createEvent('Event');
+        const fallback = document.createEvent('Event');
         fallback.initEvent('keydown', true, true);
         Object.defineProperty(fallback, 'key', { value: 'Escape' });
         document.dispatchEvent(fallback);
@@ -62,7 +62,7 @@
   var textSpan = link.querySelector('.tg-browser-back-label');
   syncLabel();
 
-  var capturedOnDown = false;
+  let capturedOnDown = false;
 
   // Capture the page state before the page's own pointer handlers can close
   // the modal or help card under our feet.
@@ -72,7 +72,7 @@
   });
 
   link.addEventListener('click', function (e) {
-    var capture = capturedOnDown || shouldCaptureBack();
+    const capture = capturedOnDown || shouldCaptureBack();
     capturedOnDown = false;
     if (capture) {
       e.preventDefault();

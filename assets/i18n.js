@@ -1,9 +1,9 @@
 (function () {
   'use strict';
 
-  var LANGS = ['en', 'ru', 'zh', 'fr', 'ja', 'es', 'pt', 'de', 'id', 'tr', 'ar'];
-  var RTL_LANGS = ['ar'];
-  var LANG_NAMES = {
+  const LANGS = ['en', 'ru', 'zh', 'fr', 'ja', 'es', 'pt', 'de', 'id', 'tr', 'ar'];
+  const RTL_LANGS = ['ar'];
+  const LANG_NAMES = {
     en: 'English',
     ru: 'Русский',
     zh: '中文',
@@ -16,7 +16,7 @@
     tr: 'Türkçe',
     ar: 'العربية'
   };
-  var LANG_CODES = {
+  const LANG_CODES = {
     en: 'EN',
     ru: 'RU',
     zh: 'ZH',
@@ -29,9 +29,9 @@
     tr: 'TR',
     ar: 'AR'
   };
-  var STORAGE_KEY = 'telegram_apps.lang';
+  const STORAGE_KEY = 'telegram_apps.lang';
 
-  var DICT = {
+  const DICT = {
     common: {
       en: {
         langLabel: 'Language',
@@ -2059,8 +2059,8 @@
   };
 
   function normalizeCode(code) {
-    var base = String(code || '').toLowerCase();
-    var dash = base.indexOf('-');
+    let base = String(code || '').toLowerCase();
+    const dash = base.indexOf('-');
     if (dash > 0) base = base.slice(0, dash);
     // legacy Java/ISO code for Indonesian
     if (base === 'in') return 'id';
@@ -2069,17 +2069,17 @@
 
   function pickSystemLang() {
     try {
-      var tg = window.Telegram && window.Telegram.WebApp;
-      var user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+      const tg = window.Telegram && window.Telegram.WebApp;
+      const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
       if (user && user.language_code) {
-        var tgLang = normalizeCode(user.language_code);
+        const tgLang = normalizeCode(user.language_code);
         if (LANGS.indexOf(tgLang) >= 0) return tgLang;
       }
-      var list = navigator.languages && navigator.languages.length
+      const list = navigator.languages && navigator.languages.length
         ? navigator.languages
         : [navigator.language];
-      for (var i = 0; i < list.length; i++) {
-        var code = normalizeCode(list[i]);
+      for (let i = 0; i < list.length; i++) {
+        const code = normalizeCode(list[i]);
         if (LANGS.indexOf(code) >= 0) return code;
       }
     } catch (e) {}
@@ -2088,36 +2088,36 @@
 
   function detectLang() {
     try {
-      var m = new RegExp('[?&]lang=([a-z]{2})').exec(window.location.search);
+      const m = new RegExp('[?&]lang=([a-z]{2})').exec(window.location.search);
       if (m && LANGS.indexOf(m[1]) >= 0) return m[1];
-      var saved = window.localStorage.getItem(STORAGE_KEY);
+      const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved && LANGS.indexOf(saved) >= 0) return saved;
     } catch (e) {}
     return pickSystemLang();
   }
 
-  var current = detectLang();
+  let current = detectLang();
 
   function t(section, key) {
-    var table = DICT[section];
+    const table = DICT[section];
     if (!table) return key;
-    var langTable = table[current] || {};
+    const langTable = table[current] || {};
     if (Object.prototype.hasOwnProperty.call(langTable, key)) return langTable[key];
-    var enTable = table.en || {};
+    const enTable = table.en || {};
     if (Object.prototype.hasOwnProperty.call(enTable, key)) return enTable[key];
     return key;
   }
 
   function T(fullKey) {
-    var dot = fullKey.indexOf('.');
+    const dot = fullKey.indexOf('.');
     if (dot < 0) return fullKey;
     return t(fullKey.slice(0, dot), fullKey.slice(dot + 1));
   }
 
   function portalName(name) {
-    var raw = String(name || '');
-    var key = 'portal.' + raw.toUpperCase();
-    var value = t('cube', key);
+    const raw = String(name || '');
+    const key = 'portal.' + raw.toUpperCase();
+    const value = t('cube', key);
     return value === key ? raw : value;
   }
 
@@ -2125,33 +2125,33 @@
     document.documentElement.lang = current;
     document.documentElement.dir = RTL_LANGS.indexOf(current) >= 0 ? 'rtl' : 'ltr';
 
-    var textNodes = document.querySelectorAll('[data-i18n]');
-    for (var i = 0; i < textNodes.length; i++) {
-      var el = textNodes[i];
-      var key = el.getAttribute('data-i18n');
+    const textNodes = document.querySelectorAll('[data-i18n]');
+    for (let i = 0; i < textNodes.length; i++) {
+      const el = textNodes[i];
+      const key = el.getAttribute('data-i18n');
       if (key) el.textContent = T(key);
     }
 
-    var htmlNodes = document.querySelectorAll('[data-i18n-html]');
-    for (var j = 0; j < htmlNodes.length; j++) {
-      var hEl = htmlNodes[j];
-      var hKey = hEl.getAttribute('data-i18n-html');
+    const htmlNodes = document.querySelectorAll('[data-i18n-html]');
+    for (let j = 0; j < htmlNodes.length; j++) {
+      const hEl = htmlNodes[j];
+      const hKey = hEl.getAttribute('data-i18n-html');
       if (hKey) hEl.innerHTML = T(hKey);
     }
 
-    var attrNodes = document.querySelectorAll('[data-i18n-attr]');
-    for (var k = 0; k < attrNodes.length; k++) {
-      var aEl = attrNodes[k];
-      var spec = aEl.getAttribute('data-i18n-attr');
+    const attrNodes = document.querySelectorAll('[data-i18n-attr]');
+    for (let k = 0; k < attrNodes.length; k++) {
+      const aEl = attrNodes[k];
+      const spec = aEl.getAttribute('data-i18n-attr');
       if (!spec) continue;
-      var pairs = spec.split(';');
-      for (var p = 0; p < pairs.length; p++) {
-        var pair = pairs[p].trim();
+      const pairs = spec.split(';');
+      for (let p = 0; p < pairs.length; p++) {
+        const pair = pairs[p].trim();
         if (!pair) continue;
-        var sep = pair.indexOf(':');
+        const sep = pair.indexOf(':');
         if (sep < 0) continue;
-        var attr = pair.slice(0, sep).trim();
-        var aKey = pair.slice(sep + 1).trim();
+        const attr = pair.slice(0, sep).trim();
+        const aKey = pair.slice(sep + 1).trim();
         if (attr && aKey) aEl.setAttribute(attr, T(aKey));
       }
     }
@@ -2164,32 +2164,32 @@
   }
 
   function closeAllMenus(except) {
-    var hosts = document.querySelectorAll('.lang-switch');
-    for (var i = 0; i < hosts.length; i++) {
+    const hosts = document.querySelectorAll('.lang-switch');
+    for (let i = 0; i < hosts.length; i++) {
       if (hosts[i] !== except) closeMenu(hosts[i]);
     }
   }
 
   function updateSwitchers() {
-    var hosts = document.querySelectorAll('.lang-switch');
-    for (var i = 0; i < hosts.length; i++) {
-      var host = hosts[i];
-      var btn = host._langBtn;
-      var menu = host._langMenu;
+    const hosts = document.querySelectorAll('.lang-switch');
+    for (let i = 0; i < hosts.length; i++) {
+      const host = hosts[i];
+      const btn = host._langBtn;
+      const menu = host._langMenu;
       if (!btn || !menu) continue;
 
-      var label = t('common', 'langLabel') + ': ' + LANG_NAMES[current];
+      const label = t('common', 'langLabel') + ': ' + LANG_NAMES[current];
       btn.setAttribute('aria-label', label);
       btn.title = label;
       menu.setAttribute('aria-label', t('common', 'langLabel'));
 
-      var code = btn.querySelector('.lang-code');
+      const code = btn.querySelector('.lang-code');
       if (code) code.textContent = LANG_CODES[current];
 
-      var options = menu.querySelectorAll('.lang-option');
-      for (var j = 0; j < options.length; j++) {
-        var opt = options[j];
-        var selected = opt.getAttribute('data-lang') === current;
+      const options = menu.querySelectorAll('.lang-option');
+      for (let j = 0; j < options.length; j++) {
+        const opt = options[j];
+        const selected = opt.getAttribute('data-lang') === current;
         opt.setAttribute('aria-selected', selected ? 'true' : 'false');
         opt.classList.toggle('is-active', selected);
         opt.setAttribute('tabindex', selected ? '0' : '-1');
@@ -2198,17 +2198,17 @@
   }
 
   function buildSwitchers() {
-    var hosts = document.querySelectorAll('[data-lang-switch]');
-    for (var i = 0; i < hosts.length; i++) {
+    const hosts = document.querySelectorAll('[data-lang-switch]');
+    for (let i = 0; i < hosts.length; i++) {
       (function (host) {
         if (host._langBuilt) return;
         host._langBuilt = true;
         host.classList.add('lang-switch');
 
-        var mode = host.getAttribute('data-lang-switch') || 'pill';
+        const mode = host.getAttribute('data-lang-switch') || 'pill';
         host.setAttribute('data-mode', mode);
 
-        var btn = document.createElement('button');
+        const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'lang-toggle' + (mode === 'icon' ? ' lang-toggle-icon' : '');
         btn.setAttribute('aria-haspopup', 'listbox');
@@ -2223,25 +2223,25 @@
             : '<span class="lang-code"></span>' +
               '<svg class="lang-caret" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
 
-        var menu = document.createElement('div');
+        const menu = document.createElement('div');
         menu.className = 'lang-menu';
         menu.hidden = true;
         menu.setAttribute('role', 'listbox');
         menu.setAttribute('aria-label', t('common', 'langLabel'));
 
-        for (var j = 0; j < LANGS.length; j++) {
+        for (let j = 0; j < LANGS.length; j++) {
           (function (code) {
-            var opt = document.createElement('button');
+            const opt = document.createElement('button');
             opt.type = 'button';
             opt.className = 'lang-option';
             opt.setAttribute('data-lang', code);
             opt.setAttribute('role', 'option');
 
-            var name = document.createElement('span');
+            const name = document.createElement('span');
             name.className = 'lang-name';
             name.textContent = LANG_NAMES[code];
 
-            var mark = document.createElement('span');
+            const mark = document.createElement('span');
             mark.className = 'lang-mark';
             mark.setAttribute('aria-hidden', 'true');
             mark.textContent = '✓';
@@ -2264,7 +2264,7 @@
 
         btn.addEventListener('click', function (e) {
           e.stopPropagation();
-          var opening = menu.hidden;
+          const opening = menu.hidden;
           closeAllMenus(host);
           if (opening) {
             menu.hidden = false;
@@ -2282,14 +2282,14 @@
               menu.hidden = false;
               btn.setAttribute('aria-expanded', 'true');
             }
-            var target = menu.querySelector('.lang-option.is-active') || menu.querySelector('.lang-option');
+            const target = menu.querySelector('.lang-option.is-active') || menu.querySelector('.lang-option');
             if (target) target.focus();
           }
         });
 
         menu.addEventListener('keydown', function (e) {
-          var items = Array.prototype.slice.call(menu.querySelectorAll('.lang-option'));
-          var idx = items.indexOf(document.activeElement);
+          const items = Array.prototype.slice.call(menu.querySelectorAll('.lang-option'));
+          const idx = items.indexOf(document.activeElement);
           if (e.key === 'Escape') {
             e.preventDefault();
             closeMenu(host);
@@ -2327,7 +2327,7 @@
     try {
       document.dispatchEvent(new CustomEvent('tg-i18n-change', { detail: { lang: current } }));
     } catch (e) {
-      var ev = document.createEvent('CustomEvent');
+      const ev = document.createEvent('CustomEvent');
       ev.initCustomEvent('tg-i18n-change', false, false, { lang: current });
       document.dispatchEvent(ev);
     }
@@ -2356,9 +2356,9 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    var openHost = null;
-    var hosts = document.querySelectorAll('.lang-switch');
-    for (var i = 0; i < hosts.length; i++) {
+    let openHost = null;
+    const hosts = document.querySelectorAll('.lang-switch');
+    for (let i = 0; i < hosts.length; i++) {
       if (hosts[i]._langMenu && !hosts[i]._langMenu.hidden) {
         openHost = hosts[i];
         break;
